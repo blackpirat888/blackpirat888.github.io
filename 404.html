@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirecting — Colibri Labs</title>
+  <script>
+    (function () {
+      var path = window.location.pathname || "/";
+      var search = window.location.search || "";
+      var hash = window.location.hash || "";
+
+      var routes = [
+        { pattern: /^\/colibri(\/|$)/i, exact: /^\/Colibri(\/|$)/, target: "/Colibri" },
+        { pattern: /^\/lant(\/|$)/i,    exact: /^\/Lant(\/|$)/,    target: "/Lant" },
+        { pattern: /^\/lotkit(\/|$)/i,  exact: /^\/LotKit(\/|$)/,  target: "/LotKit" }
+      ];
+
+      for (var i = 0; i < routes.length; i++) {
+        var r = routes[i];
+        if (r.pattern.test(path) && !r.exact.test(path)) {
+          var fixed = path.replace(r.pattern, r.target + "$1");
+          window.location.replace(fixed + search + hash);
+          return;
+        }
+      }
+
+      window.location.replace("/" + search + hash);
+    })();
+  </script>
+</head>
+<body style="background:#060808;color:#e5c158;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;display:grid;place-items:center;height:100vh;margin:0;">
+  <p>Redirecting to <a href="/" style="color:#e5c158;font-weight:700;">Colibri Labs</a>…</p>
+</body>
+</html>
