@@ -7,7 +7,7 @@
   <a href="https://blackpirat888.github.io/"><img src="https://img.shields.io/badge/WEBSITE-COLIBRI_LABS-D4AF37?style=for-the-badge&labelColor=111615" alt="Official Studio Website" /></a>
   <a href="#legal-master-privacy-policy--terms-of-use"><img src="https://img.shields.io/badge/LEGAL-PRIVACY_POLICY-10B981?style=for-the-badge&labelColor=111615" alt="Master Privacy Policy" /></a>
   <a href="#legal-master-privacy-policy--terms-of-use"><img src="https://img.shields.io/badge/LEGAL-TERMS_OF_USE-52A89E?style=for-the-badge&labelColor=111615" alt="Master Terms of Use" /></a>
-  <a href="mailto:blackpirat888@gmail.com"><img src="https://img.shields.io/badge/SUPPORT-EMAIL_STUDIO-E5C158?style=for-the-badge&labelColor=111615" alt="Contact Support" /></a>
+  <a href="#privacy--support"><img src="https://img.shields.io/badge/SUPPORT-CONTACT_STUDIO-E5C158?style=for-the-badge&labelColor=111615" alt="Contact Support" /></a>
 </p>
 
 ---
