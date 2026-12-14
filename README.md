@@ -24,10 +24,10 @@
 
 | Application | Platform | Status | Quick Actions |
 | :--- | :--- | :--- | :--- |
-| **Colibri** — *Offline Structural Pattern Engine* | Android | 🟢 Available on Google Play | [![Get App](https://img.shields.io/badge/Get_App-D4AF37?style=flat-square&logo=googleplay&logoColor=000)](https://blackpirat888.github.io/Colibri/get/) [![Official Page](https://img.shields.io/badge/Official_Page-111615?style=flat-square)](https://blackpirat888.github.io/Colibri/) |
-| **Lant** — *Subscriptions, Dates & Safe Spend* | Android & iOS | 🟢 Google Play · 🟡 iOS Review | [![Get App](https://img.shields.io/badge/Get_App-E5C158?style=flat-square&logo=googleplay&logoColor=000)](https://blackpirat888.github.io/Lant/get/) [![Page EN](https://img.shields.io/badge/Project_Page_(EN)-52A89E?style=flat-square&logoColor=000)](https://blackpirat888.github.io/Lant/?lang=en) [![Page RU](https://img.shields.io/badge/Страница_(RU)-111615?style=flat-square)](https://blackpirat888.github.io/Lant/?lang=ru) |
+| **Colibri** — *Offline Structural Pattern Engine* | Android | 🟢 Available on Google Play | [![Get App](https://img.shields.io/badge/Get_App-D4AF37?style=flat-square&logo=googleplay&logoColor=000)](https://blackpirat888.github.io/Colibri/get/) [![Project Page](https://img.shields.io/badge/Project_Page-325443?style=flat-square)](https://blackpirat888.github.io/Colibri/) |
+| **Lant** — *Subscriptions, Dates & Safe Spend* | Android & iOS | 🟢 Google Play · 🟡 iOS Review | [![Get App](https://img.shields.io/badge/Get_App-E5C158?style=flat-square&logo=googleplay&logoColor=000)](https://blackpirat888.github.io/Lant/get/) [![Project Page](https://img.shields.io/badge/Project_Page-52A89E?style=flat-square&logoColor=000)](https://blackpirat888.github.io/Lant/) |
 | **LotKit** — *Offline Visual Inventory & Catalog* | Android & iOS | 🟡 Pre-Release | [![Project Page](https://img.shields.io/badge/Project_Page-1D6A54?style=flat-square)](https://blackpirat888.github.io/LotKit/) |
-| **OnSite Pair** — *Before/After Photo Proof & Signed PDF Act* | Android & iOS | 🟡 Pre-Release | [![Page EN](https://img.shields.io/badge/Project_Page_(EN)-10B981?style=flat-square&logoColor=000)](https://blackpirat888.github.io/OnSitePair/) [![Page RU](https://img.shields.io/badge/Страница_(RU)-111615?style=flat-square)](https://blackpirat888.github.io/OnSitePair/?lang=ru) [![4:5 Tool](https://img.shields.io/badge/4:5_Web_Tool-E5C158?style=flat-square&logoColor=000)](https://blackpirat888.github.io/OnSitePair/before-after/) |
+| **OnSite Pair** — *Before/After Photo Proof & Signed PDF Act* | Android & iOS | 🟡 Pre-Release | [![Project Page](https://img.shields.io/badge/Project_Page-10B981?style=flat-square&logoColor=000)](https://blackpirat888.github.io/OnSitePair/) |
 
 ---
 
