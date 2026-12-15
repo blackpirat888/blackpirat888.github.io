@@ -1,3 +1,41 @@
+# Colibri Labs Studio Portal (blackpirat888.github.io) — Search & AI Answer Crawler Policy
 User-agent: *
 Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
 Sitemap: https://blackpirat888.github.io/sitemap.xml
+Sitemap: https://blackpirat888.github.io/Lant/sitemap.xml
+Sitemap: https://blackpirat888.github.io/OnSitePair/sitemap.xml
+Sitemap: https://blackpirat888.github.io/StencilScale/sitemap.xml
