@@ -1,84 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Colibri Labs Studio Portal -->
-  <url>
-    <loc>https://blackpirat888.github.io/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>1.0</priority>
-  </url>
+  <!-- Studio Portal -->
+  <url><loc>https://blackpirat888.github.io/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
 
   <!-- Colibri -->
-  <url>
-    <loc>https://blackpirat888.github.io/Colibri/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://blackpirat888.github.io/Colibri/get/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://blackpirat888.github.io/Colibri/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://blackpirat888.github.io/Colibri/get/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 
   <!-- Lant -->
-  <url>
-    <loc>https://blackpirat888.github.io/Lant/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://blackpirat888.github.io/Lant/get/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://blackpirat888.github.io/Lant/</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
+  <url><loc>https://blackpirat888.github.io/Lant/get/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://blackpirat888.github.io/Lant/manual-renewal-reminders/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
 
   <!-- LotKit -->
-  <url>
-    <loc>https://blackpirat888.github.io/LotKit/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
+  <url><loc>https://blackpirat888.github.io/LotKit/</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
+  <url><loc>https://blackpirat888.github.io/LotKit/get/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://blackpirat888.github.io/LotKit/remove-gps-listing-photos/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
 
   <!-- OnSite Pair -->
-  <url>
-    <loc>https://blackpirat888.github.io/OnSitePair/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://blackpirat888.github.io/OnSitePair/get/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blackpirat888.github.io/OnSitePair/before-after/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blackpirat888.github.io/OnSitePair/legal/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.5</priority>
-  </url>
+  <url><loc>https://blackpirat888.github.io/OnSitePair/</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
+  <url><loc>https://blackpirat888.github.io/OnSitePair/get/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://blackpirat888.github.io/OnSitePair/before-after/</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
+  <url><loc>https://blackpirat888.github.io/OnSitePair/offline-job-sign-off/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://blackpirat888.github.io/OnSitePair/legal/</loc><lastmod>2026-12-16</lastmod><priority>0.5</priority></url>
 
   <!-- StencilScale 1:1 -->
-  <url>
-    <loc>https://blackpirat888.github.io/StencilScale/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://blackpirat888.github.io/StencilScale/get/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blackpirat888.github.io/StencilScale/calibration/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://blackpirat888.github.io/StencilScale/legal/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.5</priority>
-  </url>
+  <url><loc>https://blackpirat888.github.io/StencilScale/</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
+  <url><loc>https://blackpirat888.github.io/StencilScale/get/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://blackpirat888.github.io/StencilScale/calibration/</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
+  <url><loc>https://blackpirat888.github.io/StencilScale/test-square/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://blackpirat888.github.io/StencilScale/print-actual-size/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://blackpirat888.github.io/StencilScale/legal/</loc><lastmod>2026-12-16</lastmod><priority>0.5</priority></url>
 </urlset>
