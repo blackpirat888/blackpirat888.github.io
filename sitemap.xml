@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Studio Portal -->
-  <url><loc>https://blackpirat888.github.io/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
+  <url><loc>https://blackpirat888.github.io/</loc><lastmod>2026-12-19</lastmod><priority>1.0</priority></url>
 
   <!-- Colibri -->
   <url><loc>https://blackpirat888.github.io/Colibri/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
@@ -31,4 +31,18 @@
   <url><loc>https://blackpirat888.github.io/StencilScale/test-square/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://blackpirat888.github.io/StencilScale/print-actual-size/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://blackpirat888.github.io/StencilScale/legal/</loc><lastmod>2026-12-16</lastmod><priority>0.5</priority></url>
+
+  <!-- Free Browser Micro-Tools (PaperScale, SpoolFit, Cake Pan Converter — EN / DE / ES / RU) -->
+  <url><loc>https://blackpirat888.github.io/paperscale/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://blackpirat888.github.io/de/paperscale/</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://blackpirat888.github.io/es/paperscale/</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://blackpirat888.github.io/ru/paperscale/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://blackpirat888.github.io/spoolfit/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://blackpirat888.github.io/de/spoolfit/</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://blackpirat888.github.io/es/spoolfit/</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://blackpirat888.github.io/ru/spoolfit/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://blackpirat888.github.io/pan-size/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+  <url><loc>https://blackpirat888.github.io/de/pan-size/</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://blackpirat888.github.io/es/pan-size/</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://blackpirat888.github.io/ru/pan-size/</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
 </urlset>

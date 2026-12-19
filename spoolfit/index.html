@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plan 3D prints across leftover filament spools | SpoolFit</title><meta name="description" content="Assign whole jobs to up to five compatible spools. Enter 1–12 job weights from your slicer, including supports and waste. Separate whole grams with spaces."><link rel="canonical" href="https://blackpirat888.github.io/spoolfit/"><link rel="alternate" hreflang="en" href="https://blackpirat888.github.io/spoolfit/"><link rel="alternate" hreflang="de" href="https://blackpirat888.github.io/de/spoolfit/"><link rel="alternate" hreflang="es" href="https://blackpirat888.github.io/es/spoolfit/"><link rel="alternate" hreflang="ru" href="https://blackpirat888.github.io/ru/spoolfit/"><link rel="alternate" hreflang="x-default" href="https://blackpirat888.github.io/spoolfit/">
+<style>*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f1f5f1;color:#152f30;font:16px/1.48 system-ui,sans-serif}main{max-width:690px;margin:auto;padding:20px 18px 42px}header,nav,.files{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #c0d2cb;padding-bottom:15px}header b,small{font-weight:700;color:#126252;font-size:12px;letter-spacing:.09em}a{color:#026551;text-underline-offset:3px}nav a,nav strong{font-size:14px;padding:8px}h1{font-size:clamp(32px,6vw,46px);letter-spacing:-.04em;line-height:1.08;margin:24px 0 10px}h2{font-size:20px;line-height:1.22;margin:18px 0 8px}p{margin:6px 0 15px}.intro{font-size:17px}form,article{background:#fff;padding:20px;border-radius:18px;margin:18px 0;border:1px solid #dae4de}input,button,.files a{font:inherit;border-radius:10px;padding:11px;width:100%}input{display:block;color:inherit;background:#f6f8f7;border:1px solid #b4cbc4;margin:5px 0 13px;min-width:0}label{font-weight:600;font-size:15px}button,.files a{font-weight:700;cursor:pointer;background:#076450;color:white;border:0;text-align:center;text-decoration:none}button:hover,.files a:hover{background:#10483e}.files a{flex:1;min-width:115px}output{display:block;white-space:pre-line;margin-top:14px;font-variant-numeric:tabular-nums;color:#064638;overflow-wrap:anywhere}output:empty{display:none}output:not(:empty){background:#e1f1e8;border-radius:12px;padding:15px;font-weight:600;line-height:1.65}.note,footer{font-size:14px;color:#415855}footer{padding-top:15px;border-top:1px solid #c0d2cb;margin-top:22px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0 12px}article h2{margin-top:0}article p:last-child{margin-bottom:0}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://blackpirat888.github.io/spoolfit/#tool","name":"SpoolFit","url":"https://blackpirat888.github.io/spoolfit/","inLanguage":"en","description":"Assign whole jobs to up to five compatible spools. Enter 1–12 job weights from your slicer, including supports and waste. Separate whole grams with spaces.","publisher":{"@type":"Organization","name":"Colibri Labs","@id":"https://blackpirat888.github.io/#studio","url":"https://blackpirat888.github.io/"},"isAccessibleForFree":true,"applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script></head><body><main>
+<header><a href="https://blackpirat888.github.io/" style="text-decoration:none;color:inherit"><b>COLIBRI LABS</b></a><nav><strong aria-current="page">EN</strong><a hreflang="de" lang="de" href="../de/spoolfit/index.html">DE</a><a hreflang="es" lang="es" href="../es/spoolfit/index.html">ES</a><a hreflang="ru" lang="ru" href="../ru/spoolfit/index.html">RU</a></nav></header>
+<h1>SpoolFit</h1><small>FREE TOOL</small><p class="intro">Assign whole jobs to up to five compatible spools. Enter 1–12 job weights from your slicer, including supports and waste. Separate whole grams with spaces.</p><form id="calc"><div class="steps"><label>Net filament per spool (g)<input id="sp" value="47 32 23" inputmode="text" autocomplete="off" required maxlength="90"></label><label>Job weights (g)<input id="jobs" value="24 21 20 18 11 9" inputmode="text" autocomplete="off" required maxlength="90"></label><label>Reserve per spool (g)<input id="r" value="3" inputmode="numeric" autocomplete="off" required maxlength="90"></label></div><button>Plan prints</button><output id="out" aria-live="polite"></output><noscript>The interactive calculation needs JavaScript. See the worked example below.</noscript></form><script>
+"use strict";const el=id=>document.getElementById(id),out=el("out"),form=el("calc");
+const num=id=>{let v=el(id).value.trim().replace(",",".");return /^([0-9]+([.][0-9]+)?|[.][0-9]+)$/.test(v)?Number(v):NaN};
+const fmt=(x,n=2)=>x.toLocaleString("en",{maximumFractionDigits:n});
+form.addEventListener("input",()=>out.textContent="");
+form.onsubmit=e=>{e.preventDefault();compute()};
+
+function solve(s,j,r){
+ const N=1<<j.length,weight=new Int32Array(N);
+ for(let m=1;m<N;m++)weight[m]=weight[m&(m-1)]+j[31-Math.clz32(m&-m)];
+ let d=new Map([[0,[]]]);
+ for(let cap of s){
+ let next=new Map();
+ for(let [used,path] of d){
+ let left=N-1-used;
+ for(let t=left;;t=(t-1)&left){
+ if(weight[t]<=Math.max(0,cap-r)&&!next.has(used|t))next.set(used|t,[...path,t]);
+ if(!t)break;
+ }}
+ d=next;
+ }
+ let best=0;
+ for(let m of d.keys())if(weight[m]>weight[best])best=m;
+ return {p:d.get(best),used:weight[best],miss:N-1-best}
+}
+
+
+function compute(){
+ const arr=id=>el(id).value.trim().split(/\s+/).map(v=>/^\d{1,4}$/.test(v)?Number(v):NaN);
+ const s=arr("sp"),j=arr("jobs"),r=num("r");
+ if(s.length>5||j.length>12||[...s,...j].some(x=>!(x>=1&&x<=9999))||!Number.isInteger(r)||r<0||r>9999)return out.textContent="Use 1–5 spools and 1–12 jobs. Whole grams 1–9999, reserve may be 0.";
+ const z=solve(s,j,r),list=t=>j.map((w,i)=>t&(1<<i)?"#"+(i+1)+" ("+w+" g)":"").filter(Boolean).join(" + ")||"—";
+ out.textContent=["Assigned"+" · "+z.used+" g",...z.p.map((t,i)=>"Spool"+" "+(i+1)+" → "+list(t)),"Unassigned"+" → "+list(z.miss)].join("\n")
+}
+</script>
+<article><h2>Worked example</h2><p>47, 32 and 23 g minus 3 g each leave 93 g. For 24, 21, 20, 18, 11 and 9 g, one optimum uses 85 g (21+11+9, 24, 20). The 18 g job stays out.</p><p class="note">Maximises assigned grams, not the job count. Check each job in your slicer. No printer or Bambu Studio connection.</p></article>
+<footer>All inputs stay in this tab. No account, uploads or tracking by this tool.</footer></main></body></html>

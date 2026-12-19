@@ -11,9 +11,11 @@
       var hash = window.location.hash || "";
 
       var routes = [
-        { pattern: /^\/colibri(\/|$)/i, exact: /^\/Colibri(\/|$)/, target: "/Colibri" },
-        { pattern: /^\/lant(\/|$)/i,    exact: /^\/Lant(\/|$)/,    target: "/Lant" },
-        { pattern: /^\/lotkit(\/|$)/i,  exact: /^\/LotKit(\/|$)/,  target: "/LotKit" }
+        { pattern: /^\/colibri(\/|$)/i,      exact: /^\/Colibri(\/|$)/,      target: "/Colibri" },
+        { pattern: /^\/lant(\/|$)/i,         exact: /^\/Lant(\/|$)/,         target: "/Lant" },
+        { pattern: /^\/lotkit(\/|$)/i,       exact: /^\/LotKit(\/|$)/,       target: "/LotKit" },
+        { pattern: /^\/onsitepair(\/|$)/i,   exact: /^\/OnSitePair(\/|$)/,   target: "/OnSitePair" },
+        { pattern: /^\/stencilscale(\/|$)/i, exact: /^\/StencilScale(\/|$)/, target: "/StencilScale" }
       ];
 
       for (var i = 0; i < routes.length; i++) {

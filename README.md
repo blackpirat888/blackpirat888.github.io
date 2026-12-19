@@ -32,6 +32,19 @@
 
 ---
 
+
+### Free Browser Micro-Tools (Zero Upload · 100% Client-Side)
+
+| Tool | Purpose | Direct Link |
+| :--- | :--- | :--- |
+| **PaperScale 100 × 100 mm** | Printable A4 / US Letter test PDFs (CC BY 4.0) & X/Y printer scale check | [Open Tool](https://blackpirat888.github.io/paperscale/) · [RU](https://blackpirat888.github.io/ru/paperscale/) · [ES](https://blackpirat888.github.io/es/paperscale/) · [DE](https://blackpirat888.github.io/de/paperscale/) |
+| **SpoolFit** | Exact knapsack planner for leftover 3D filament spools | [Open Tool](https://blackpirat888.github.io/spoolfit/) · [RU](https://blackpirat888.github.io/ru/spoolfit/) · [ES](https://blackpirat888.github.io/es/spoolfit/) · [DE](https://blackpirat888.github.io/de/spoolfit/) |
+| **Round Cake Pan Converter** | Instant ingredient gram scaling across round tin diameters | [Open Tool](https://blackpirat888.github.io/pan-size/) · [RU](https://blackpirat888.github.io/ru/pan-size/) · [ES](https://blackpirat888.github.io/es/pan-size/) · [DE](https://blackpirat888.github.io/de/pan-size/) |
+| **StencilScale Calibration** | 100 × 200 mm vector calibration PDF & up to 6×6 sheet grid planner | [Open Tool](https://blackpirat888.github.io/StencilScale/calibration/) |
+| **OnSite Pair 4:5 Combiner** | Browser Before/After 4:5 JPEG combiner with zero EXIF/GPS metadata | [Open Tool](https://blackpirat888.github.io/OnSitePair/before-after/) |
+
+---
+
 ## Legal: Master Privacy Policy & Terms of Use
 
 *Нажмите на кнопку нужного документа ниже, чтобы развернуть полный текст на английском и русском языках (Click a button below to expand the full document):*
