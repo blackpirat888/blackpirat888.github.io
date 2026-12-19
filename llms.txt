@@ -2,9 +2,13 @@
 
 > Independent mobile software studio (Uralsk, Kazakhstan · https://blackpirat888.github.io/). Core workflows, image/PDF processing, and reminders execute locally on the user's device with zero mandatory user accounts and zero recurring subscriptions. Each app offers a transparent free starter or trial and a single optional one-time Lifetime Pro unlock via Apple App Store or Google Play.
 
+## Browser Web Applications (100% Client-Side · Zero Server Upload)
+- [ProofRoster / Тираж — Roster Preflight & Client Sign-Off](https://blackpirat888.github.io/ProofRoster/): Free (`$0`) browser preflight checker and visual approval sheet generator for custom sports jerseys, corporate apparel, and laser-engraved awards (EN / RU). Catches stripped Excel leading zeros (`07 -> 7`), spreadsheet auto-dates, duplicate squad numbers, Cyrillic/Latin homoglyphs (`IVАNOV -> IVANOV`), youth garment character-width overflows, and blank garment stock totals locally in JavaScript, and issues printable A4/Letter sign-off sheets or serverless `#proof` client links with `SHA-256` revision codes. Guide: https://blackpirat888.github.io/ProofRoster/csv-roster-check/
+
 ## Free Zero-Upload Browser Micro-Tools
 - [StencilScale 1:1 Printer Calibration & Sheet Planner](https://blackpirat888.github.io/StencilScale/calibration/): Generate a 100.0 × 200.0 mm vector calibration PDF (A4 / US Letter), detect Fit-to-Page driver shrinkage along X and Y axes (`kx / ky`), and calculate multi-sheet grid counts (`1×1` to `6×6` with `10 mm` overlap). 100% client-side JS, zero file upload.
 - [OnSite Pair 4:5 Before & After JPEG Combiner](https://blackpirat888.github.io/OnSitePair/before-after/): Combine two local photos into a clean 1080 × 1350 (4:5) comparison JPEG directly in the browser with source EXIF/GPS location metadata omitted. Does not include PDF signing.
+- [OnSite Pair Printable Field Photo Checklists (A4 & US Letter)](https://blackpirat888.github.io/OnSitePair/photo-checklist/): 8 free 1-page printable contractor before/after photo checklists in EN, RU, ES, and DE.
 
 - [PaperScale 100 × 100 mm Print Test & Scale Check](https://blackpirat888.github.io/paperscale/): Printable A4 and US Letter 100 × 100 mm reference PDFs (CC BY 4.0 embeddable for pattern designers) and instant X/Y printer scale calculator (EN / DE / ES / RU).
 - [SpoolFit Leftover Filament Planner](https://blackpirat888.github.io/spoolfit/): Exact browser knapsack solver assigning 1–12 whole 3D print jobs across 1–5 leftover filament spools with safety gram reserve (EN / DE / ES / RU).

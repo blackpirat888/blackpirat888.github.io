@@ -61,3 +61,4 @@ Sitemap: https://blackpirat888.github.io/Lant/sitemap.xml
 Sitemap: https://blackpirat888.github.io/LotKit/sitemap.xml
 Sitemap: https://blackpirat888.github.io/OnSitePair/sitemap.xml
 Sitemap: https://blackpirat888.github.io/StencilScale/sitemap.xml
+Sitemap: https://blackpirat888.github.io/ProofRoster/sitemap.xml
