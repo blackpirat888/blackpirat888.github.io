@@ -1,11 +1,37 @@
-# Colibri Labs Studio Portal (blackpirat888.github.io) — Search & AI Answer Crawler Policy
-User-agent: *
+# Colibri Labs Studio Portal (https://blackpirat888.github.io)
+# GEO & Search Crawler Policy — Updated 2026-12-20
+# Allows all real-time AI Search, Grounding, and Web Search crawlers.
+
+# --- OpenAI (ChatGPT Search & Live User Citations) ---
+User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
+# --- Anthropic (Claude Search & Live User Citations) ---
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# --- Perplexity AI ---
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# --- Google (Search, AI Overviews, AI Mode & Gemini Grounding) ---
 User-agent: Googlebot
 Allow: /
 
 User-agent: Google-Extended
+Allow: /
+
+# --- Microsoft Bing, Copilot & IndexNow Consumers ---
+User-agent: Bingbot
 Allow: /
 
 User-agent: Yandex
@@ -14,52 +40,39 @@ Allow: /
 User-agent: YandexBot
 Allow: /
 
-User-agent: Bingbot
-Allow: /
-
+# --- Apple (Siri, Spotlight & App Store Domain Association) ---
 User-agent: Applebot
 Allow: /
 
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
+# --- Additional Answer Engines (DuckAssist, Meta, Brave) ---
+User-agent: DuckAssistBot
 Allow: /
 
 User-agent: meta-externalfetcher
 Allow: /
 
-User-agent: KimiBot
+# --- Optional Training-Only Crawlers ---
+# Currently allowed for brand entity recall. If you ever prefer Search-Only
+# without model pre-training, change Allow: / to Disallow: / ONLY for GPTBot,
+# ClaudeBot, and Applebot-Extended below (never block OAI-SearchBot or Claude-SearchBot).
+User-agent: GPTBot
 Allow: /
 
-User-agent: GrokBot
+User-agent: ClaudeBot
 Allow: /
 
+User-agent: Applebot-Extended
+Allow: /
+
+# --- Default Fallback for All Standard Search Crawlers ---
+User-agent: *
+Allow: /
+
+# --- Studio & Product Sitemaps ---
 Sitemap: https://blackpirat888.github.io/sitemap.xml
-Sitemap: https://blackpirat888.github.io/Lant/sitemap.xml
-Sitemap: https://blackpirat888.github.io/LotKit/sitemap.xml
-Sitemap: https://blackpirat888.github.io/OnSitePair/sitemap.xml
-Sitemap: https://blackpirat888.github.io/StencilScale/sitemap.xml
-Sitemap: https://blackpirat888.github.io/ProofRoster/sitemap.xml
 Sitemap: https://blackpirat888.github.io/CakeStencil/sitemap.xml
+Sitemap: https://blackpirat888.github.io/StencilScale/sitemap.xml
+Sitemap: https://blackpirat888.github.io/OnSitePair/sitemap.xml
+Sitemap: https://blackpirat888.github.io/ProofRoster/sitemap.xml
+Sitemap: https://blackpirat888.github.io/LotKit/sitemap.xml
+Sitemap: https://blackpirat888.github.io/Lant/sitemap.xml

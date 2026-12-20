@@ -1,38 +1,451 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planificador de impresiones 3D para restos de filamento | SpoolFit</title><meta name="description" content="Asigne piezas completas a hasta cinco bobinas compatibles. Introduzca de 1 a 12 pesos de su laminador (incluidos soportes y purga) en gramos enteros separados por espacios."><link rel="canonical" href="https://blackpirat888.github.io/es/spoolfit/"><link rel="alternate" hreflang="en" href="https://blackpirat888.github.io/spoolfit/"><link rel="alternate" hreflang="de" href="https://blackpirat888.github.io/de/spoolfit/"><link rel="alternate" hreflang="es" href="https://blackpirat888.github.io/es/spoolfit/"><link rel="alternate" hreflang="ru" href="https://blackpirat888.github.io/ru/spoolfit/"><link rel="alternate" hreflang="x-default" href="https://blackpirat888.github.io/spoolfit/"><style>*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f1f5f1;color:#152f30;font:16px/1.48 system-ui,sans-serif}main{max-width:690px;margin:auto;padding:20px 18px 42px}header,nav,.files{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #c0d2cb;padding-bottom:15px}header b,small{font-weight:700;color:#126252;font-size:12px;letter-spacing:.09em}a{color:#026551;text-underline-offset:3px}nav a,nav strong{font-size:14px;padding:8px}h1{font-size:clamp(32px,6vw,46px);letter-spacing:-.04em;line-height:1.08;margin:24px 0 10px}h2{font-size:20px;line-height:1.22;margin:18px 0 8px}p{margin:6px 0 15px}.intro{font-size:17px}form,article{background:#fff;padding:20px;border-radius:18px;margin:18px 0;border:1px solid #dae4de}input,button,.files a{font:inherit;border-radius:10px;padding:11px;width:100%}input{display:block;color:inherit;background:#f6f8f7;border:1px solid #b4cbc4;margin:5px 0 13px;min-width:0}label{font-weight:600;font-size:15px}button,.files a{font-weight:700;cursor:pointer;background:#076450;color:white;border:0;text-align:center;text-decoration:none}button:hover,.files a:hover{background:#10483e}.files a{flex:1;min-width:115px}output{display:block;white-space:pre-line;margin-top:14px;font-variant-numeric:tabular-nums;color:#064638;overflow-wrap:anywhere}output:empty{display:none}output:not(:empty){background:#e1f1e8;border-radius:12px;padding:15px;font-weight:600;line-height:1.65}.note,footer{font-size:14px;color:#415855}footer{padding-top:15px;border-top:1px solid #c0d2cb;margin-top:22px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0 12px}article h2{margin-top:0}article p:last-child{margin-bottom:0}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "@id": "https://blackpirat888.github.io/es/spoolfit/#tool", "name": "SpoolFit", "url": "https://blackpirat888.github.io/es/spoolfit/", "inLanguage": "es", "description": "Asigne piezas completas a hasta cinco bobinas compatibles. Introduzca de 1 a 12 pesos de su laminador (incluidos soportes y purga) en gramos enteros separados por espacios.", "publisher": {"@type": "Organization", "name": "Colibri Labs", "@id": "https://blackpirat888.github.io/#studio", "url": "https://blackpirat888.github.io/"}, "isAccessibleForFree": true, "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head><body><main>
-<header><a href="https://blackpirat888.github.io/" style="text-decoration:none;color:inherit"><b>COLIBRI LABS</b></a><nav><a hreflang="en" lang="en" href="../../spoolfit/index.html">EN</a><a hreflang="de" lang="de" href="../../de/spoolfit/index.html">DE</a><strong aria-current="page">ES</strong><a hreflang="ru" lang="ru" href="../../ru/spoolfit/index.html">RU</a></nav></header>
-<h1>SpoolFit</h1><small>HERRAMIENTA GRATUITA</small><p class="intro">Asigne piezas completas a hasta cinco bobinas compatibles. Introduzca de 1 a 12 pesos de su laminador (incluidos soportes y purga) en gramos enteros separados por espacios.</p><form id="calc"><div class="steps"><label>Filamento neto por bobina (g)<input id="sp" value="47 32 23" inputmode="text" autocomplete="off" required maxlength="90"></label><label>Peso de las piezas (g)<input id="jobs" value="24 21 20 18 11 9" inputmode="text" autocomplete="off" required maxlength="90"></label><label>Reserva por bobina (g)<input id="r" value="3" inputmode="numeric" autocomplete="off" required maxlength="90"></label></div><button>Planificar impresiones</button><output id="out" aria-live="polite"></output><noscript>El cálculo interactivo requiere JavaScript. Consulte el ejemplo resuelto más abajo.</noscript></form><script>
-"use strict";const el=id=>document.getElementById(id),out=el("out"),form=el("calc");
-const num=id=>{let v=el(id).value.trim().replace(",",".");return /^([0-9]+([.][0-9]+)?|[.][0-9]+)$/.test(v)?Number(v):NaN};
-const fmt=(x,n=2)=>x.toLocaleString("es",{maximumFractionDigits:n});
-form.addEventListener("input",()=>out.textContent="");
-form.onsubmit=e=>{e.preventDefault();compute()};
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpoolFit — Planificador de impresiones 3D para restos de filamento (Gratis y Offline)</title>
+<meta name="description" content="SpoolFit de Colibri Labs asigna de 1 a 12 trabajos del laminador entre 1 y 5 bobinas con restos de filamento mediante programación dinámica exacta (Subset-DP).">
+<link rel="canonical" href="https://blackpirat888.github.io/es/spoolfit/">
+<link rel="alternate" hreflang="en" href="https://blackpirat888.github.io/spoolfit/">
+<link rel="alternate" hreflang="ru" href="https://blackpirat888.github.io/ru/spoolfit/">
+<link rel="alternate" hreflang="de" href="https://blackpirat888.github.io/de/spoolfit/">
+<link rel="alternate" hreflang="es" href="https://blackpirat888.github.io/es/spoolfit/">
+<link rel="alternate" hreflang="x-default" href="https://blackpirat888.github.io/spoolfit/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://blackpirat888.github.io/#studio", "name": "Colibri Labs", "url": "https://blackpirat888.github.io/", "sameAs": ["https://github.com/blackpirat888", "https://www.youtube.com/@colibri_onyx", "https://play.google.com/store/apps/dev?id=6441602964932494394", "https://apps.apple.com/app/id6849062784"]}, {"@type": "WebApplication", "@id": "https://blackpirat888.github.io/es/spoolfit/#tool", "name": "SpoolFit — Leftover 3D Filament Print Queue Planner", "url": "https://blackpirat888.github.io/es/spoolfit/", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (HTML5 Browser, Works Offline)", "browserRequirements": "Requires HTML5 and JavaScript. 100% client-side execution.", "isAccessibleForFree": true, "description": "SpoolFit de Colibri Labs es una calculadora web gratuita ($0) y 100 % local que emplea programación dinámica exacta (Subset-DP) para repartir entre 1 y 12 piezas completas del laminador en 1 a 5 bobinas con restos compatibles y margen de seguridad en gramos, evitando quedarte sin filamento a mitad de impresión.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://blackpirat888.github.io/#studio"}}]}</script>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#0f2023;
+  --card:#172f34;
+  --card-2:#1d3a40;
+  --line:#2b4f56;
+  --ink:#f4faf7;
+  --muted:#bdd2cc;
+  --gold:#f5c76b;
+  --gold-ink:#122427;
+  --mint:#6ee7b7;
+  --danger:#fca5a5;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.52 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:780px;margin:0 auto;padding:22px 18px 52px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.brand{color:var(--gold);text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.1em}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a,nav strong,.lang-btn{font:inherit;font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;text-decoration:none;color:var(--muted);background:transparent;border:1px solid transparent;cursor:pointer}
+nav strong,.lang-btn.active{background:var(--gold);color:var(--gold-ink)}
+nav a:hover,.lang-btn:hover{border-color:var(--gold);color:var(--ink)}
+.kicker{display:inline-block;margin-top:18px;font-size:12px;font-weight:750;letter-spacing:.08em;color:var(--mint)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.12;letter-spacing:-.025em;margin:8px 0 12px;color:#fff}
+h2{font-size:20px;line-height:1.25;margin:0 0 10px;color:#fff}
+p{margin:0 0 14px;color:var(--muted)}
+.answer-box{padding:14px 16px;border-left:3px solid var(--gold);background:rgba(245,199,107,.07);border-radius:0 12px 12px 0;color:var(--ink);font-size:15.5px;margin-bottom:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+.grid-inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+.full-row{grid-column:1 / -1}
+label{display:block;font-weight:650;font-size:14px;color:var(--ink)}
+input,select{display:block;width:100%;margin-top:6px;padding:11px 12px;font:inherit;font-size:15px;border-radius:10px;border:1px solid var(--line);background:#0c191c;color:#fff}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:12.5px;font-weight:650;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card-2);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+.tare-box{display:none;background:var(--card-2);border:1px dashed var(--gold);border-radius:14px;padding:14px;margin-bottom:14px}
+.tare-box.open{display:block}
+.tare-grid{display:grid;grid-template-columns:1fr 1.2fr auto;gap:10px;align-items:end}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button.primary{flex:2;min-width:200px;padding:13px 18px;font:inherit;font-weight:750;border:0;border-radius:12px;background:var(--gold);color:var(--gold-ink);cursor:pointer}
+button.secondary{flex:1;min-width:160px;padding:13px 16px;font:inherit;font-weight:700;border:1px solid var(--line);border-radius:12px;background:var(--card-2);color:var(--ink);cursor:pointer}
+button.primary:hover{filter:brightness(1.06)}
+button.secondary:hover{border-color:var(--gold)}
+.toast{display:none;margin-top:10px;padding:9px 12px;border-radius:10px;background:rgba(110,231,183,.15);border:1px solid var(--mint);color:var(--mint);font-size:13.5px;font-weight:650}
+.toast.show{display:block}
+.error-msg{padding:12px 14px;border-radius:12px;background:rgba(252,165,165,.12);border:1px solid var(--danger);color:var(--danger);font-weight:600;margin-top:14px}
+.summary-bar{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.summary-val{font-size:22px;font-weight:800;color:var(--gold)}
+.spool-list{display:grid;gap:12px}
+.spool-card{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.spool-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;margin-bottom:6px}
+.spool-jobs{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;color:#fff;margin-bottom:8px}
+meter{width:100%;height:14px;display:block;accent-color:var(--gold)}
+.spool-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:5px}
+.unassigned-box{margin-top:14px;padding:12px 14px;border-radius:12px;background:#102327;border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.unassigned-box strong{color:var(--gold)}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--gold);font-weight:700;border-bottom:2px solid var(--line)}
+td{color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:700;color:#fff;list-style:revert}
+details p{margin:8px 0 0;font-size:14.5px}
+a{color:var(--gold);text-underline-offset:3px}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+@media(max-width:640px){
+  .grid-inputs,.tare-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="https://blackpirat888.github.io/" target="_blank" rel="noopener">COLIBRI LABS</a>
+    <nav><a hreflang="en" lang="en" href="../../spoolfit/">EN</a><a hreflang="de" lang="de" href="../../de/spoolfit/">DE</a><strong aria-current="page">ES</strong><a hreflang="ru" lang="ru" href="../../ru/spoolfit/">RU</a></nav>
+  </header>
 
-function solve(s,j,r){
- const N=1<<j.length,weight=new Int32Array(N);
- for(let m=1;m<N;m++)weight[m]=weight[m&(m-1)]+j[31-Math.clz32(m&-m)];
- let d=new Map([[0,[]]]);
- for(let cap of s){
- let next=new Map();
- for(let [used,path] of d){
- let left=N-1-used;
- for(let t=left;;t=(t-1)&left){
- if(weight[t]<=Math.max(0,cap-r)&&!next.has(used|t))next.set(used|t,[...path,t]);
- if(!t)break;
- }}
- d=next;
- }
- let best=0;
- for(let m of d.keys())if(weight[m]>weight[best])best=m;
- return {p:d.get(best),used:weight[best],miss:N-1-best}
+  <span class="kicker" id="t-kicker">COLIBRI LABS · HERRAMIENTA GRATUITA DE IMPRESIÓN 3D</span>
+  <h1 id="t-h1">SpoolFit — Planificador de impresiones 3D para restos de filamento</h1>
+  <p class="answer-box" id="t-answer">SpoolFit de Colibri Labs es una calculadora web gratuita ($0) y 100 % local que emplea programación dinámica exacta (Subset-DP) para repartir entre 1 y 12 piezas completas del laminador en 1 a 5 bobinas con restos compatibles y margen de seguridad en gramos, evitando quedarte sin filamento a mitad de impresión.</p>
+
+  <section class="panel" aria-labelledby="t-h1">
+    <div class="toolbar">
+      <div class="chips">
+        <small id="t-presets-title" style="color:var(--muted);font-weight:650">Ejemplos rápidos:</small>
+        <button type="button" class="chip" id="btn-preset-1">3 restos (47 / 32 / 23 g)</button>
+        <button type="button" class="chip" id="btn-preset-2">5 colas de granja 3D (68 / 51 / 39 / 28 / 19 g)</button>
+      </div>
+      <button type="button" class="chip" id="btn-tare-toggle">Calcular tara de bobina vacía</button>
+    </div>
+
+    <div class="tare-box" id="tare-box">
+      <strong id="t-tare-title" style="display:block;margin-bottom:8px;color:var(--gold)">Restar peso del carrete vacío (tara)</strong>
+      <div class="tare-grid">
+        <label><span id="t-tare-gross">Peso en báscula (bobina + filamento, g)</span>
+          <input id="tare-gross" type="number" min="1" max="9999" value="285">
+        </label>
+        <label><span id="t-tare-select">Tara habitual del carrete</span>
+          <select id="tare-val">
+            <option value="250">Bambu Lab Reusable ABS/PC (~250 g)</option>
+            <option value="200">Prusament Hex Plastic/Cardboard (~200 g)</option>
+            <option value="185">eSUN / SUNLU Plastic Spool (~185 g)</option>
+            <option value="150" selected>Cardboard eSUN / Polymaker / Elegoo (~150 g)</option>
+          </select>
+        </label>
+        <button type="button" class="secondary" id="btn-tare-add" style="min-width:0;padding:11px 14px">Añadir gramos netos a bobinas</button>
+      </div>
+      <p id="t-tare-note" style="font-size:12.5px;margin:8px 0 0">Las bobinas vacías varían ±5–12 g según el lote; mantenga 3–5 g de reserva.</p>
+    </div>
+
+    <form id="calc-form">
+      <div class="grid-inputs">
+        <label class="full-row"><span id="t-spools-label">Filamento neto por bobina sin carrete vacío (1–5 valores en g)</span>
+          <input id="sp" value="47 32 23" inputmode="text" autocomplete="off" required maxlength="90">
+        </label>
+        <label><span id="t-jobs-label">Pesos del laminador incl. soportes y purga (1–12 valores en g)</span>
+          <input id="jobs" value="24 21 20 18 11 9" inputmode="text" autocomplete="off" required maxlength="110">
+        </label>
+        <label><span id="t-reserve-label">Reserva de seguridad por bobina (g)</span>
+          <input id="reserve" type="number" min="0" max="9999" value="3" required>
+        </label>
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="primary" id="btn-run">Calcular asignación óptima</button>
+        <button type="button" class="secondary" id="btn-copy">Copiar plan de impresión</button>
+      </div>
+      <div class="toast" id="copy-toast" role="status" aria-live="polite">Plan copiado al portapapeles</div>
+    </form>
+
+    <div id="result-area" aria-live="polite"></div>
+  </section>
+
+  <section class="panel">
+    <h2 id="t-table-h2">Por qué el algoritmo exacto Subset-DP supera al reparto manual</h2>
+    <p id="t-table-intro">Ejemplo verificado con 3 restos (47 g, 32 g y 23 g menos 3 g de reserva = 93 g útiles) y 6 piezas (24, 21, 20, 18, 11 y 9 g = 103 g totales):</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th id="t-th-m">Método de reparto</th>
+            <th id="t-th-1">Bobina 1 (máx. 44 g)</th>
+            <th id="t-th-2">Bobina 2 (máx. 29 g)</th>
+            <th id="t-th-3">Bobina 3 (máx. 20 g)</th>
+            <th id="t-th-t">Plástico aprovechado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong id="t-r1-m">SpoolFit (Subset-DP exacto)</strong></td>
+            <td id="t-r1-1">21 + 11 + 9 = 41 g</td>
+            <td id="t-r1-2">24 g</td>
+            <td id="t-r1-3">20 g</td>
+            <td><strong id="t-r1-t" style="color:var(--mint)">85 g (5 piezas)</strong></td>
+          </tr>
+          <tr>
+            <td id="t-r2-m">Voraz (piezas grandes primero)</td>
+            <td id="t-r2-1">24 + 20 = 44 g</td>
+            <td id="t-r2-2">21 g (8 g perdidos)</td>
+            <td id="t-r2-3">18 g</td>
+            <td id="t-r2-t">83 g (4 piezas)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 id="t-faq-h2">Preguntas frecuentes sobre restos de filamento 3D</h2>
+    <div id="faq-container">
+    <details><summary>¿Cómo aprovechar restos de 30g a 50g de filamento sin quedarme corto a mitad de pieza?</summary><p>Pese cada bobina en una báscula digital, reste la tara del carrete vacío, introduzca los gramos netos junto con el peso total de cada pieza en el laminador (incluyendo soportes y purga) y deje 3–5 g de reserva por carrete.</p></details>
+    <details><summary>¿Cuánto pesa una bobina vacía de filamento 3D?</summary><p>Los carretes de cartón (eSUN, Polymaker, Elegoo) suelen pesar 140–160 g, Prusament unos 200 g y la bobina reutilizable de Bambu Lab unos 250 g.</p></details>
+    <details><summary>¿SpoolFit sube mis archivos G-code o se conecta a la nube?</summary><p>No. Todo el cálculo se ejecuta localmente en su pestaña del navegador en JavaScript puro sin cuentas, sin subidas y sin rastreadores.</p></details>
+    <details><summary>¿Por qué asigna piezas completas en lugar de empalmar dos restos?</summary><p>Imprimir piezas completas evita marcas de enfriamiento en el perímetro exterior y atascos del extremo doblado del filamento en el sensor.</p></details>
+    </div>
+  </section>
+
+  <p id="t-cross" style="font-size:14.5px">Más utilidades de <b>Colibri Labs</b>: ¿imprime plantillas a escala 1:1? Verifique su impresora con <a href="https://blackpirat888.github.io/es/paperscale/">PaperScale 100 mm</a> o descargue <a href="https://apps.apple.com/app/id6849062784">StencilScale 1:1 en App Store</a>.</p>
+  <footer id="t-footer">Cálculo 100 % local en el navegador por Colibri Labs. Sin cuentas, sin subidas y sin rastreo.</footer>
+</main>
+<script>
+"use strict";
+const I18N = {"es": {"lang": "es", "title": "SpoolFit — Planificador de impresiones 3D para restos de filamento (Gratis y Offline)", "meta_desc": "SpoolFit de Colibri Labs asigna de 1 a 12 trabajos del laminador entre 1 y 5 bobinas con restos de filamento mediante programación dinámica exacta (Subset-DP).", "kicker": "COLIBRI LABS · HERRAMIENTA GRATUITA DE IMPRESIÓN 3D", "h1": "SpoolFit — Planificador de impresiones 3D para restos de filamento", "answer_first": "SpoolFit de Colibri Labs es una calculadora web gratuita ($0) y 100 % local que emplea programación dinámica exacta (Subset-DP) para repartir entre 1 y 12 piezas completas del laminador en 1 a 5 bobinas con restos compatibles y margen de seguridad en gramos, evitando quedarte sin filamento a mitad de impresión.", "spools_label": "Filamento neto por bobina sin carrete vacío (1–5 valores en g)", "jobs_label": "Pesos del laminador incl. soportes y purga (1–12 valores en g)", "reserve_label": "Reserva de seguridad por bobina (g)", "presets_title": "Ejemplos rápidos:", "preset_default": "3 restos (47 / 32 / 23 g)", "preset_farm": "5 colas de granja 3D (68 / 51 / 39 / 28 / 19 g)", "tare_btn": "Calcular tara de bobina vacía", "tare_title": "Restar peso del carrete vacío (tara)", "tare_gross": "Peso en báscula (bobina + filamento, g)", "tare_select": "Tara habitual del carrete", "tare_add": "Añadir gramos netos a bobinas", "tare_note": "Las bobinas vacías varían ±5–12 g según el lote; mantenga 3–5 g de reserva.", "run_btn": "Calcular asignación óptima", "copy_btn": "Copiar plan de impresión", "copied_msg": "Plan copiado al portapapeles", "assigned_hdr": "Asignado a impresión", "of_total": "de", "jobs_word": "piezas", "unit_g": "g", "spool_word": "Bobina", "net_word": "netos", "used_word": "Asignado", "reserve_word": "Reserva", "left_word": "Sobrante incl. reserva", "empty_spool": "Sin piezas asignadas", "unassigned_hdr": "Fuera del plan (usar bobina nueva):", "none_word": "¡Ninguna — caben todas las piezas!", "err_msg": "Use 1–5 bobinas y 1–12 trabajos en gramos enteros (1–9999) y reserva entera (0–9999).", "table_h2": "Por qué el algoritmo exacto Subset-DP supera al reparto manual", "table_intro": "Ejemplo verificado con 3 restos (47 g, 32 g y 23 g menos 3 g de reserva = 93 g útiles) y 6 piezas (24, 21, 20, 18, 11 y 9 g = 103 g totales):", "th_method": "Método de reparto", "th_sp1": "Bobina 1 (máx. 44 g)", "th_sp2": "Bobina 2 (máx. 29 g)", "th_sp3": "Bobina 3 (máx. 20 g)", "th_total": "Plástico aprovechado", "row1_m": "SpoolFit (Subset-DP exacto)", "row1_1": "21 + 11 + 9 = 41 g", "row1_2": "24 g", "row1_3": "20 g", "row1_t": "85 g (5 piezas)", "row2_m": "Voraz (piezas grandes primero)", "row2_1": "24 + 20 = 44 g", "row2_2": "21 g (8 g perdidos)", "row2_3": "18 g", "row2_t": "83 g (4 piezas)", "faq_h2": "Preguntas frecuentes sobre restos de filamento 3D", "faqs": [["¿Cómo aprovechar restos de 30g a 50g de filamento sin quedarme corto a mitad de pieza?", "Pese cada bobina en una báscula digital, reste la tara del carrete vacío, introduzca los gramos netos junto con el peso total de cada pieza en el laminador (incluyendo soportes y purga) y deje 3–5 g de reserva por carrete."], ["¿Cuánto pesa una bobina vacía de filamento 3D?", "Los carretes de cartón (eSUN, Polymaker, Elegoo) suelen pesar 140–160 g, Prusament unos 200 g y la bobina reutilizable de Bambu Lab unos 250 g."], ["¿SpoolFit sube mis archivos G-code o se conecta a la nube?", "No. Todo el cálculo se ejecuta localmente en su pestaña del navegador en JavaScript puro sin cuentas, sin subidas y sin rastreadores."], ["¿Por qué asigna piezas completas en lugar de empalmar dos restos?", "Imprimir piezas completas evita marcas de enfriamiento en el perímetro exterior y atascos del extremo doblado del filamento en el sensor."]], "cross_html": "Más utilidades de <b>Colibri Labs</b>: ¿imprime plantillas a escala 1:1? Verifique su impresora con <a href=\"https://blackpirat888.github.io/es/paperscale/\">PaperScale 100 mm</a> o descargue <a href=\"https://apps.apple.com/app/id6849062784\">StencilScale 1:1 en App Store</a>.", "footer": "Cálculo 100 % local en el navegador por Colibri Labs. Sin cuentas, sin subidas y sin rastreo."}};
+let curLang = "es";
+let lastPlainPlan = "";
+
+const el = id => document.getElementById(id);
+
+function solve(s, j, r) {
+  const N = 1 << j.length;
+  const weight = new Int32Array(N);
+  for (let m = 1; m < N; m++) {
+    weight[m] = weight[m & (m - 1)] + j[31 - Math.clz32(m & -m)];
+  }
+  let d = new Map([[0, []]]);
+  for (const cap of s) {
+    const limit = Math.max(0, cap - r);
+    const next = new Map();
+    for (const [used, path] of d) {
+      const left = N - 1 - used;
+      for (let t = left; ; t = (t - 1) & left) {
+        if (weight[t] <= limit && !next.has(used | t)) {
+          next.set(used | t, [...path, t]);
+        }
+        if (!t) break;
+      }
+    }
+    d = next;
+  }
+  let best = 0;
+  for (const m of d.keys()) {
+    if (weight[m] > weight[best]) best = m;
+  }
+  return { p: d.get(best), used: weight[best], miss: N - 1 - best };
 }
 
-function compute(){
- const arr=id=>el(id).value.trim().split(/\s+/).map(v=>/^\d{1,4}$/.test(v)?Number(v):NaN);
- const s=arr("sp"),j=arr("jobs"),r=num("r");
- if(s.length>5||j.length>12||[...s,...j].some(x=>!(x>=1&&x<=9999))||!Number.isInteger(r)||r<0||r>9999)return out.textContent="Use de 1 a 5 bobinas y de 1 a 12 piezas. Gramos enteros 1–9999; la reserva puede ser 0.";
- const z=solve(s,j,r),list=t=>j.map((w,i)=>t&(1<<i)?"#"+(i+1)+" ("+w+" g)":"").filter(Boolean).join(" + ")||"—";
- out.textContent=["Asignado"+" · "+z.used+" g",...z.p.map((t,i)=>"Bobina"+" "+(i+1)+" → "+list(t)),"Sin asignar"+" → "+list(z.miss)].join("\n")
+function parseList(id) {
+  const raw = el(id).value.trim();
+  if (!raw) return [];
+  return raw.split(/\s+/).map(v => /^\d{1,4}$/.test(v) ? Number(v) : NaN);
 }
+
+function renderPlan() {
+  const t = I18N[curLang];
+  const s = parseList("sp");
+  const j = parseList("jobs");
+  const rRaw = el("reserve").value.trim();
+  const r = /^\d{1,4}$/.test(rRaw) ? Number(rRaw) : NaN;
+  const box = el("result-area");
+
+  if (
+    s.length < 1 || s.length > 5 ||
+    j.length < 1 || j.length > 12 ||
+    [...s, ...j].some(x => !(x >= 1 && x <= 9999)) ||
+    !Number.isInteger(r) || r < 0 || r > 9999
+  ) {
+    box.innerHTML = '<div class="error-msg">' + t.err_msg + '</div>';
+    lastPlainPlan = "";
+    return;
+  }
+
+  const z = solve(s, j, r);
+  const totalJobsWeight = j.reduce((a, b) => a + b, 0);
+  let assignedCount = 0;
+  for (let i = 0; i < j.length; i++) {
+    if (!(z.miss & (1 << i))) assignedCount++;
+  }
+
+  const fmtMask = mask => {
+    const items = [];
+    for (let i = 0; i < j.length; i++) {
+      if (mask & (1 << i)) items.push("#" + (i + 1) + " (" + j[i] + " " + t.unit_g + ")");
+    }
+    return items.length ? items.join(" + ") : "";
+  };
+
+  const cardsHtml = z.p.map((mask, idx) => {
+    const used = j.reduce((acc, w, k) => acc + ((mask >> k) & 1) * w, 0);
+    const listStr = fmtMask(mask) || t.empty_spool;
+    const rem = s[idx] - used;
+    return (
+      '<div class="spool-card">' +
+        '<div class="spool-head">' +
+          '<span>' + t.spool_word + ' ' + (idx + 1) + ' (' + s[idx] + ' ' + t.unit_g + ' ' + t.net_word + ')</span>' +
+          '<span style="color:var(--gold)">' + t.used_word + ': ' + used + ' ' + t.unit_g + '</span>' +
+        '</div>' +
+        '<div class="spool-jobs">' + listStr + '</div>' +
+        '<meter min="0" max="' + s[idx] + '" value="' + used + '"></meter>' +
+        '<div class="spool-meta">' +
+          '<span>' + t.reserve_word + ': ' + r + ' ' + t.unit_g + '</span>' +
+          '<span>' + t.left_word + ': ' + rem + ' ' + t.unit_g + '</span>' +
+        '</div>' +
+      '</div>'
+    );
+  }).join("");
+
+  const missStr = fmtMask(z.miss) || t.none_word;
+
+  box.innerHTML =
+    '<div class="summary-bar">' +
+      '<strong>' + t.assigned_hdr + '</strong>' +
+      '<span class="summary-val">' + z.used + ' ' + t.unit_g + ' ' + t.of_total + ' ' + totalJobsWeight + ' ' + t.unit_g + ' (' + assignedCount + '/' + j.length + ' ' + t.jobs_word + ')</span>' +
+    '</div>' +
+    '<div class="spool-list">' + cardsHtml + '</div>' +
+    '<div class="unassigned-box"><strong>' + t.unassigned_hdr + '</strong> ' + missStr + '</div>';
+
+  const lines = [
+    "SpoolFit 3D Print Queue (" + z.used + " g / " + assignedCount + " " + t.jobs_word + ", reserve " + r + " g):",
+    ...z.p.map((mask, idx) => {
+      const used = j.reduce((acc, w, k) => acc + ((mask >> k) & 1) * w, 0);
+      return "  " + t.spool_word + " " + (idx + 1) + " [" + used + "/" + s[idx] + " g]: " + (fmtMask(mask) || t.empty_spool);
+    }),
+    "  " + t.unassigned_hdr + " " + missStr,
+    "  https://blackpirat888.github.io/spoolfit/"
+  ];
+  lastPlainPlan = lines.join("\n");
+}
+
+function applyLanguage(code) {
+  if (!I18N[code]) return;
+  curLang = code;
+  const t = I18N[code];
+  document.documentElement.lang = code;
+  document.title = t.title;
+  const map = {
+    "t-kicker": t.kicker,
+    "t-h1": t.h1,
+    "t-answer": t.answer_first,
+    "t-presets-title": t.presets_title,
+    "btn-preset-1": t.preset_default,
+    "btn-preset-2": t.preset_farm,
+    "btn-tare-toggle": t.tare_btn,
+    "t-tare-title": t.tare_title,
+    "t-tare-gross": t.tare_gross,
+    "t-tare-select": t.tare_select,
+    "btn-tare-add": t.tare_add,
+    "t-tare-note": t.tare_note,
+    "t-spools-label": t.spools_label,
+    "t-jobs-label": t.jobs_label,
+    "t-reserve-label": t.reserve_label,
+    "btn-run": t.run_btn,
+    "btn-copy": t.copy_btn,
+    "copy-toast": t.copied_msg,
+    "t-table-h2": t.table_h2,
+    "t-table-intro": t.table_intro,
+    "t-th-m": t.th_method,
+    "t-th-1": t.th_sp1,
+    "t-th-2": t.th_sp2,
+    "t-th-3": t.th_sp3,
+    "t-th-t": t.th_total,
+    "t-r1-m": t.row1_m,
+    "t-r1-1": t.row1_1,
+    "t-r1-2": t.row1_2,
+    "t-r1-3": t.row1_3,
+    "t-r1-t": t.row1_t,
+    "t-r2-m": t.row2_m,
+    "t-r2-1": t.row2_1,
+    "t-r2-2": t.row2_2,
+    "t-r2-3": t.row2_3,
+    "t-r2-t": t.row2_t,
+    "t-faq-h2": t.faq_h2,
+    "t-footer": t.footer
+  };
+  for (const [id, val] of Object.entries(map)) {
+    const node = el(id);
+    if (node) node.textContent = val;
+  }
+  el("t-cross").innerHTML = t.cross_html;
+  el("faq-container").innerHTML = t.faqs.map(
+    pair => "<details><summary>" + pair[0] + "</summary><p>" + pair[1] + "</p></details>"
+  ).join("");
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.setlang === code);
+  });
+  renderPlan();
+}
+
+el("calc-form").addEventListener("submit", ev => {
+  ev.preventDefault();
+  renderPlan();
+});
+
+["sp", "jobs", "reserve"].forEach(id => {
+  el(id).addEventListener("input", () => renderPlan());
+});
+
+el("btn-preset-1").addEventListener("click", () => {
+  el("sp").value = "47 32 23";
+  el("jobs").value = "24 21 20 18 11 9";
+  el("reserve").value = "3";
+  renderPlan();
+});
+
+el("btn-preset-2").addEventListener("click", () => {
+  el("sp").value = "68 51 39 28 19";
+  el("jobs").value = "34 29 26 22 19 17 15 12 9";
+  el("reserve").value = "4";
+  renderPlan();
+});
+
+el("btn-tare-toggle").addEventListener("click", () => {
+  el("tare-box").classList.toggle("open");
+});
+
+el("btn-tare-add").addEventListener("click", () => {
+  const gross = Number(el("tare-gross").value);
+  const tare = Number(el("tare-val").value);
+  const net = Math.round(gross - tare);
+  if (net >= 1 && net <= 9999) {
+    const cur = parseList("sp").filter(x => x >= 1 && x <= 9999);
+    const next = cur.length >= 5 ? [...cur.slice(1), net] : [...cur, net];
+    el("sp").value = next.join(" ");
+    renderPlan();
+  }
+});
+
+el("btn-copy").addEventListener("click", () => {
+  if (!lastPlainPlan) renderPlan();
+  if (!lastPlainPlan) return;
+  const showToast = () => {
+    const toast = el("copy-toast");
+    toast.classList.add("show");
+    clearTimeout(window.__spoolToastTimer);
+    window.__spoolToastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastPlainPlan).then(showToast).catch(() => {
+      const ta = document.createElement("textarea");
+      ta.value = lastPlainPlan;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      ta.remove();
+      showToast();
+    });
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = lastPlainPlan;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (err) {}
+    ta.remove();
+    showToast();
+  }
+});
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => applyLanguage(btn.dataset.setlang));
+});
+
+applyLanguage(curLang);
 </script>
-<article><h2>Ejemplo resuelto</h2><p>47, 32 y 23 g menos 3 g de reserva cada una dejan 93 g. Para piezas de 24, 21, 20, 18, 11 y 9 g, una asignación óptima utiliza 85 g (21+11+9, 24, 20). La pieza de 18 g queda sin asignar.</p><p class="note">Maximiza los gramos asignados, no la cantidad de piezas. Verifique cada impresión en su laminador. Sin conexión con la impresora ni con Bambu Studio.</p></article>
-<footer>Todos los datos permanecen en esta pestaña. Sin cuenta, sin subidas al servidor ni rastreo.</footer></main></body></html>
+</body>
+</html>
