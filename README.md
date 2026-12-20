@@ -1,53 +1,47 @@
-# ✦ Colibri Labs
+# ✦ Colibri Labs — Offline-First Mobile & Browser Utilities
 
-**100% Offline-First Mobile Utilities**  
-*One click — endless opportunities.*
+**True-Size 1:1 Stencils · Signed Field Job PDFs · Seller EXIF Studio · Roster Preflight · 3D Filament Solver**  
+*100% On-Device Core Execution · Zero Ads · Zero Cloud Tracking · One-Time Lifetime Pro · Engineered by Colibri Labs*
+
+<p align="center">
+  <a href="https://blackpirat888.github.io/">
+    <img src="./assets/og-cover.png" alt="Colibri Labs — Offline-First Mobile & Browser Utilities" width="100%" />
+  </a>
+</p>
 
 <p>
-  <a href="https://blackpirat888.github.io/"><img src="https://img.shields.io/badge/WEBSITE-COLIBRI_LABS-D4AF37?style=for-the-badge&labelColor=111615" alt="Official Studio Website" /></a>
-  <a href="#legal-master-privacy-policy--terms-of-use"><img src="https://img.shields.io/badge/LEGAL-PRIVACY_POLICY-10B981?style=for-the-badge&labelColor=111615" alt="Master Privacy Policy" /></a>
-  <a href="#legal-master-privacy-policy--terms-of-use"><img src="https://img.shields.io/badge/LEGAL-TERMS_OF_USE-52A89E?style=for-the-badge&labelColor=111615" alt="Master Terms of Use" /></a>
-  <a href="#privacy--support"><img src="https://img.shields.io/badge/SUPPORT-CONTACT_STUDIO-E5C158?style=for-the-badge&labelColor=111615" alt="Contact Support" /></a>
+  <a href="https://blackpirat888.github.io/"><img src="https://img.shields.io/badge/STUDIO_PORTAL-ALL_APPS-E5C158?style=for-the-badge&labelColor=111615" alt="Colibri Labs Official Website" /></a>
+  <a href="https://apps.apple.com/app/id6849062784"><img src="https://img.shields.io/badge/APP_STORE-STENCILSCALE_1:1-10B981?style=for-the-badge&logo=apple&logoColor=E5C158&labelColor=111615" alt="StencilScale 1:1 on App Store" /></a>
+  <a href="https://play.google.com/store/apps/dev?id=6441602964932494394"><img src="https://img.shields.io/badge/GOOGLE_PLAY-DEVELOPER_PAGE-52A89E?style=for-the-badge&logo=googleplay&logoColor=E5C158&labelColor=111615" alt="Google Play Developer Page" /></a>
+  <a href="#legal-master-privacy-policy--terms-of-use"><img src="https://img.shields.io/badge/LEGAL-MASTER_PRIVACY_%26_TERMS-243D33?style=for-the-badge&labelColor=111615" alt="Master Privacy Policy & Terms" /></a>
 </p>
 
 ---
 
-### About the Studio
-**Colibri Labs** engineers fast, self-contained mobile applications whose core features run on your device. Our design principles are:
-- **On-Device Execution** — your working files are processed locally. Optional online features and platform services are described below.
-- **Zero Ads & No Studio Analytics** — no third-party ad SDKs or advertising trackers. Technical SDK diagnostics are disclosed below.
-- **Fair One-Time Unlock** — zero recurring monthly subscriptions.
+### Official Applications & Flagship Web Studios
 
----
-
-### Official Applications
-
-| Application | Platform | Status | Quick Actions |
+| Product | Platform | Status | Direct Link |
 | :--- | :--- | :--- | :--- |
-| **Colibri** — *Offline Structural Pattern Engine* | Android | 🟢 Available on Google Play | [![Get App](https://img.shields.io/badge/Get_App-D4AF37?style=flat-square&logo=googleplay&logoColor=000)](https://blackpirat888.github.io/Colibri/get/) [![Project Page](https://img.shields.io/badge/Project_Page-325443?style=flat-square)](https://blackpirat888.github.io/Colibri/) |
-| **Lant** — *Subscriptions, Dates & Safe Spend* | Android & iOS | 🟢 Google Play · 🟡 iOS Review | [![Get App](https://img.shields.io/badge/Get_App-E5C158?style=flat-square&logo=googleplay&logoColor=000)](https://blackpirat888.github.io/Lant/get/) [![Project Page](https://img.shields.io/badge/Project_Page-52A89E?style=flat-square&logoColor=000)](https://blackpirat888.github.io/Lant/) |
-| **LotKit** — *Offline Visual Inventory & Catalog* | Android & iOS | 🟡 Pre-Release | [![Project Page](https://img.shields.io/badge/Project_Page-1D6A54?style=flat-square)](https://blackpirat888.github.io/LotKit/) |
-| **OnSite Pair** — *Before/After Photo Proof & Signed PDF Act* | Android & iOS | 🟡 Pre-Release | [![Project Page](https://img.shields.io/badge/Project_Page-10B981?style=flat-square&logoColor=000)](https://blackpirat888.github.io/OnSitePair/) |
-| **StencilScale 1:1** — *True-Size 1:1 Stencils, Auto-Bridges & 6×6 PDF* | Android & iOS | 🟡 Pre-Release | [![Project Page](https://img.shields.io/badge/Project_Page-E5C158?style=flat-square&logoColor=000)](https://blackpirat888.github.io/StencilScale/?lang=en) |
-| **ProofRoster (Тираж)** — *CSV/Excel Roster Preflight & Visual Client Sign-Off* | Web Browser (EN / RU) | 🟢 Live (`$0`) | [![Open Web App](https://img.shields.io/badge/Open_Web_App-2563EB?style=flat-square&logoColor=fff)](https://blackpirat888.github.io/ProofRoster/) [![CSV Guide](https://img.shields.io/badge/CSV_Guide-325443?style=flat-square)](https://blackpirat888.github.io/ProofRoster/csv-roster-check/) |
-| **CakeStencil Web Studio** — *1:1 Cookie & Cake Stencils, Lambeth Strips & Batch Scaler* | Web Browser (EN / RU) | 🟢 Live (`$0`) | [![Open Web Studio](https://img.shields.io/badge/Open_Web_Studio-10B981?style=flat-square&logoColor=000)](https://blackpirat888.github.io/CakeStencil/) [![Pan Guide](https://img.shields.io/badge/Pan_Guide-325443?style=flat-square)](https://blackpirat888.github.io/CakeStencil/pan-batch-guide/) |
-| **Cake & Cookie Stencil Pro** — *AR Camera Piping Projector & Tablet Light Table* | Android & iOS | 🟡 Pre-Release | [![Google Play](https://img.shields.io/badge/Google_Play-52A89E?style=flat-square&logo=googleplay&logoColor=000)](https://play.google.com/store/apps/details?id=app.colibrilabs.cakestencil) [![App Store](https://img.shields.io/badge/App_Store-52A89E?style=flat-square&logo=apple&logoColor=000)](https://apps.apple.com/app/cake-cookie-stencil-pro/id0000000000) [![Legal](https://img.shields.io/badge/Privacy_%26_Terms-243D33?style=flat-square)](https://blackpirat888.github.io/CakeStencil/legal/) |
+| **StencilScale 1:1** — *True-Size 1:1 Stencils, Auto-Bridges & 6×6 PDF* | iPhone, iPad & Android | 🟢 **iOS Live (`$14.99`)** · 🟡 Android Beta | [App Store](https://apps.apple.com/app/id6849062784) · [Site](https://blackpirat888.github.io/StencilScale/) · [Status](https://blackpirat888.github.io/StencilScale/get/) |
+| **CakeStencil & Stencil Pro** — *1:1 Cookie/Cake Stencils, Lambeth Strips & AR* | Web (`EN`/`RU`) + iOS & Android | 🟢 **Web Live (`$0`)** · 🟡 Mobile In Review | [Open Web Studio](https://blackpirat888.github.io/CakeStencil/) · [Release Status](https://blackpirat888.github.io/CakeStencil/get/) |
+| **OnSite Pair** — *Before/After Photo Proof, Extras & Signed PDF Act* | iPhone, iPad & Android + Web 4:5 | 🟡 **iOS In Review** · 🟡 Android Beta | [Project Site](https://blackpirat888.github.io/OnSitePair/) · [Release Status](https://blackpirat888.github.io/OnSitePair/get/) · [Free 4:5 Tool](https://blackpirat888.github.io/OnSitePair/before-after/) |
+| **ProofRoster (Тираж) v2.0** — *10-Template Roster Preflight & `#proof` Sign-Off* | Web Browser (`EN` / `RU`) | 🟢 **Live (`$0` Free)** | [Open ProofRoster](https://blackpirat888.github.io/ProofRoster/) · [CSV Guide](https://blackpirat888.github.io/ProofRoster/csv-roster-check/) |
+| **SpoolFit 3D v2.0** — *Exact Subset-DP Leftover Filament Print Queue Packer* | Web Browser (`EN`/`RU`/`DE`/`ES`) | 🟢 **Live (`$0` Free)** | [Open SpoolFit 3D](https://blackpirat888.github.io/spoolfit/) · [RU](https://blackpirat888.github.io/ru/spoolfit/) · [DE](https://blackpirat888.github.io/de/spoolfit/) · [ES](https://blackpirat888.github.io/es/spoolfit/) |
+| **LotKit** — *Batch Seller Photo Cutout, Clean EXIF/GPS & 1-Page Deal PDF* | iPhone, iPad & Android | 🟡 **iOS In Review** · 🟡 Android Beta | [Project Site](https://blackpirat888.github.io/LotKit/) · [Release Status](https://blackpirat888.github.io/LotKit/get/) · [EXIF Guide](https://blackpirat888.github.io/LotKit/remove-gps-listing-photos/) |
+| **Lant** — *Subscriptions, Key Dates, Safe Spend & On-Device Receipt OCR* | Android & iPhone/iPad | 🟢 **Google Play Live** · 🟡 iOS In Review | [Google Play](https://play.google.com/store/apps/details?id=app.lant.finance) · [Site](https://blackpirat888.github.io/Lant/) · [Status](https://blackpirat888.github.io/Lant/get/) |
+| **Colibri** — *Offline 256-Bit Structural Pattern Research Engine* | Android | 🟢 **Google Play Live** | [Get App](https://blackpirat888.github.io/Colibri/get/) · [Project Site](https://blackpirat888.github.io/Colibri/) |
 
 ---
 
+### Free Zero-Upload Browser Micro-Tools & Guides
 
-### Free Browser Micro-Tools (Zero Upload · 100% Client-Side)
-
-| Tool | Purpose | Direct Link |
+| Tool / Reference | Engineering Capability | Direct Link |
 | :--- | :--- | :--- |
-| **PaperScale 100 × 100 mm** | Printable A4 / US Letter test PDFs (CC BY 4.0) & X/Y printer scale check | [Open Tool](https://blackpirat888.github.io/paperscale/) · [RU](https://blackpirat888.github.io/ru/paperscale/) · [ES](https://blackpirat888.github.io/es/paperscale/) · [DE](https://blackpirat888.github.io/de/paperscale/) |
-| **SpoolFit** | Exact knapsack planner for leftover 3D filament spools | [Open Tool](https://blackpirat888.github.io/spoolfit/) · [RU](https://blackpirat888.github.io/ru/spoolfit/) · [ES](https://blackpirat888.github.io/es/spoolfit/) · [DE](https://blackpirat888.github.io/de/spoolfit/) |
-| **Round Cake Pan Converter** | Instant ingredient gram scaling across round tin diameters | [Open Tool](https://blackpirat888.github.io/pan-size/) · [RU](https://blackpirat888.github.io/ru/pan-size/) · [ES](https://blackpirat888.github.io/es/pan-size/) · [DE](https://blackpirat888.github.io/de/pan-size/) |
-| **StencilScale Calibration** | 100 × 200 mm vector calibration PDF & up to 6×6 sheet grid planner | [Open Tool](https://blackpirat888.github.io/StencilScale/calibration/) |
-| **OnSite Pair 4:5 Combiner** | Browser Before/After 4:5 JPEG combiner with zero EXIF/GPS metadata | [Open Tool](https://blackpirat888.github.io/OnSitePair/before-after/) |
-| **OnSite Pair Photo Checklists** | 8 printable A4 / US Letter field photo checklists (EN / RU / ES / DE) | [Open Checklists](https://blackpirat888.github.io/OnSitePair/photo-checklist/) |
-| **ProofRoster CSV Preflight Guide** | How to check team jersey, merch & engraving CSV rosters before printing | [Open Guide](https://blackpirat888.github.io/ProofRoster/csv-roster-check/) |
-| **CakeStencil Pan & Frosting Tables** | 16–26 cm round, square & 10 cm bento volume + cream cheese/ganache tables | [Open Guide](https://blackpirat888.github.io/CakeStencil/pan-batch-guide/) |
+| **PaperScale 100 × 100 mm** | Printable A4 & US Letter 1:1 scale verification PDFs (CC BY 4.0) & X/Y ruler check | [EN](https://blackpirat888.github.io/paperscale/) · [RU](https://blackpirat888.github.io/ru/paperscale/) · [DE](https://blackpirat888.github.io/de/paperscale/) · [ES](https://blackpirat888.github.io/es/paperscale/) |
+| **StencilScale kx / ky Calibration** | `100.0 × 200.0 mm` frame + `50.0 × 50.0 mm` inner square & multi-sheet grid preview | [https://blackpirat888.github.io/StencilScale/calibration/](https://blackpirat888.github.io/StencilScale/calibration/) |
+| **Round Cake Pan Size Converter** | Instant ingredient gram scaling across round baking tin diameters (`EN`/`RU`/`DE`/`ES`) | [EN](https://blackpirat888.github.io/pan-size/) · [RU](https://blackpirat888.github.io/ru/pan-size/) · [DE](https://blackpirat888.github.io/de/pan-size/) · [ES](https://blackpirat888.github.io/es/pan-size/) |
+| **CakeStencil Pan & Frosting Guide** | Volume (`V = A·H`) vs. coating surface (`S = A + P·H`) reference tables (`16–26 cm` & bento) | [https://blackpirat888.github.io/CakeStencil/pan-batch-guide/](https://blackpirat888.github.io/CakeStencil/pan-batch-guide/) |
+| **OnSite Pair 4:5 Combiner & Checklists** | Zero-EXIF Before/After 4:5 JPEG builder + 8 printable field inspection checklists | [4:5 Tool](https://blackpirat888.github.io/OnSitePair/before-after/) · [Photo Checklists](https://blackpirat888.github.io/OnSitePair/photo-checklist/) |
 
 ---
 
@@ -134,3 +128,4 @@
 📩 **Developer Contact:** [blackpirat888@gmail.com](mailto:blackpirat888@gmail.com)
 
 © 2026 **Colibri Labs**. All rights reserved.
+
