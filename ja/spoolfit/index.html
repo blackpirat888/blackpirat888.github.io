@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ja" data-built dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title data-i18n="meta_title">SpoolFit 3D — 余りフィラメント最適印刷プランナー（無料・完全オフライン）</title>
+<meta name="description" content=".gcode や .gcode.3mf をドロップしてスプールを計量するだけ。空スプール風袋重量・給材経路の残り・材質と色を考慮し、中途切れなしで複数ジョブを余りフィラメントへ最適割り当てします。" data-i18n-attr="content:meta_desc">
+<meta name="theme-color" content="#0f2023">
+<link rel="canonical" href="https://blackpirat888.github.io/ja/spoolfit/">
+<link rel="alternate" hreflang="en" href="https://blackpirat888.github.io/spoolfit/">
+<link rel="alternate" hreflang="ru" href="https://blackpirat888.github.io/ru/spoolfit/">
+<link rel="alternate" hreflang="de" href="https://blackpirat888.github.io/de/spoolfit/">
+<link rel="alternate" hreflang="es" href="https://blackpirat888.github.io/es/spoolfit/">
+<link rel="alternate" hreflang="zh-Hans" href="https://blackpirat888.github.io/zh/spoolfit/">
+<link rel="alternate" hreflang="ja" href="https://blackpirat888.github.io/ja/spoolfit/">
+<link rel="alternate" hreflang="ko" href="https://blackpirat888.github.io/ko/spoolfit/">
+<link rel="alternate" hreflang="x-default" href="https://blackpirat888.github.io/spoolfit/">
+<meta property="og:url" content="https://blackpirat888.github.io/ja/spoolfit/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SpoolFit 3D — 余りフィラメント最適印刷プランナー（無料・完全オフライン）" data-i18n-attr="content:meta_title">
+<meta property="og:description" content=".gcode や .gcode.3mf をドロップしてスプールを計量するだけ。空スプール風袋重量・給材経路の残り・材質と色を考慮し、中途切れなしで複数ジョブを余りフィラメントへ最適割り当てします。" data-i18n-attr="content:meta_desc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23172f34' stroke='%23f5c76b' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%236ee7b7' stroke-width='8'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%230f2023'/%3E%3C/svg%3E">
+<style>:root{
+  --bg:#0f2023;--bg2:#0c1a1c;--card:#172f34;--card2:#1c383e;--line:#27474d;--line2:#33585f;
+  --text:#e7f0ee;--muted:#9db6b2;--dim:#6f8d89;--gold:#f5c76b;--gold2:#ffd98f;--mint:#6ee7b7;
+  --coral:#fca5a5;--sky:#7dd3fc;--warn:#fcd34d;--r:14px;--r2:10px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--font)}
+a{color:var(--gold)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+.brand{font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--text);text-decoration:none}
+.brand b{color:var(--gold)}
+.langs{display:flex;gap:4px}
+.langs a{font-size:12px;font-weight:700;text-decoration:none;color:var(--muted);padding:5px 8px;border-radius:8px;border:1px solid transparent}
+.langs a[aria-current="true"]{color:var(--bg);background:var(--gold)}
+.langs a:hover{border-color:var(--line2)}
+.hero{padding:18px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.12;margin:0 0 12px;letter-spacing:-.01em}
+.answer{max-width:860px;color:#cfe0dc;font-size:16.5px;margin:0 0 8px}
+.answer strong{color:var(--text)}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.trust li{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.trust li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:7px;vertical-align:1px}
+
+/* app */
+.app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start;margin:22px 0 40px}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h2{font-size:15px;margin:0;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+.card h2 .n{font-size:12px;color:var(--bg);background:var(--gold);border-radius:6px;padding:1px 7px;font-weight:800}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{background:var(--card2);border:1px solid var(--line2);border-radius:9px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:13.5px;line-height:1.2;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--gold);color:#1b1404;border-color:var(--gold)}
+.btn.primary:hover{background:var(--gold2)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.btn.icon{padding:5px 8px;min-width:30px;justify-content:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.demo-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(245,199,107,.1);border:1px dashed rgba(245,199,107,.55);border-radius:var(--r2);padding:8px 10px;font-size:13px;color:var(--gold2)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.presets .btn{font-weight:500}
+
+/* rows */
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r2);padding:8px}
+.row-main{display:grid;grid-template-columns:auto minmax(0,1fr) 92px auto auto;gap:6px;align-items:center}
+.jrow .row-main{grid-template-columns:auto auto minmax(0,1fr) 92px auto}
+.in{background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:6px 8px;width:100%;min-width:0}
+.in:focus{outline:2px solid rgba(245,199,107,.55);outline-offset:0;border-color:var(--gold)}
+.in.num{text-align:right;font-variant-numeric:tabular-nums}
+.in[readonly]{color:var(--mint);border-style:dashed}
+.unit{position:relative}
+.unit::after{content:attr(data-u);position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--dim);pointer-events:none}
+.unit .in.num{padding-right:32px}
+.swatch{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex:none;background:conic-gradient(from 0deg,#f5c76b,#6ee7b7,#7dd3fc,#c4b5fd,#fca5a5,#f5c76b)}
+.swatch.set{background:var(--c);border-color:#5d858c}
+.grp{width:auto;flex:0 1 auto;max-width:62%;font-size:12.5px;padding:4px 6px}
+.row-sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);border-radius:999px;padding:2px 8px;font-size:12px;color:var(--muted);white-space:nowrap}
+.chip.mint{color:var(--mint);border-color:rgba(110,231,183,.4)}
+.chip.gold{color:var(--gold);border-color:rgba(245,199,107,.45)}
+.chip.warn{color:var(--warn);border-color:rgba(252,211,77,.45)}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c,#888);box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+.tare{margin-top:8px;border-top:1px dashed var(--line2);padding-top:8px;display:flex;flex-direction:column;gap:8px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:5px 10px;font-size:12.5px;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#1b1404;font-weight:700}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.tgrid label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.tgrid label.wide{grid-column:1/-1}
+.hint{font-size:12.5px;color:var(--muted);margin:0}
+.hint b{color:var(--text)}
+.add{width:100%;justify-content:center;border-style:dashed;background:transparent;color:var(--muted)}
+.drop{display:block;border:1.5px dashed var(--line2);border-radius:var(--r2);padding:14px;text-align:center;color:var(--muted);font-size:13.5px;cursor:pointer;transition:.15s}
+.drop strong{color:var(--text)}
+.drop.over,body.dragging .drop{border-color:var(--mint);background:rgba(110,231,183,.07);color:var(--text)}
+.drop small{display:block;margin-top:4px;color:var(--dim);font-size:12px}
+.quick{display:flex;gap:6px;margin-top:10px}
+.notice{font-size:12.5px;border-radius:9px;padding:7px 10px;margin-top:8px;border:1px solid var(--line2);color:var(--muted)}
+.notice.err{border-color:rgba(252,165,165,.45);color:var(--coral)}
+.notice.ok{border-color:rgba(110,231,183,.45);color:var(--mint)}
+.thumb{width:34px;height:34px;border-radius:7px;object-fit:cover;background:#0b1517;border:1px solid var(--line)}
+.thumb.ph{display:grid;place-items:center;font-size:11px;color:var(--dim)}
+.link-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--gold);margin:2px 0 4px}
+.jrow.linked{border-left:3px solid var(--gold)}
+.jrow.off{opacity:.5}
+.cb{width:18px;height:18px;accent-color:var(--gold)}
+details.settings summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.settings summary::-webkit-details-marker{display:none}
+details.settings summary::after{content:"＋";color:var(--muted)}
+details.settings[open] summary::after{content:"－"}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sgrid label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.sgrid .full{grid-column:1/-1}
+.toggle{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:8px;color:var(--text)!important;font-size:13px!important}
+.toggle small{display:block;color:var(--muted)}
+
+/* results */
+.res{position:sticky;top:12px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px}
+.kpi .v{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .v small{font-size:14px;color:var(--muted);font-weight:600}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi.good .v{color:var(--mint)}
+.whatif{display:flex;gap:8px;align-items:flex-start;font-size:13px;background:rgba(110,231,183,.08);border:1px solid rgba(110,231,183,.35);border-radius:var(--r2);padding:8px 10px;margin-bottom:12px;color:#c9f3e2}
+.bins{display:flex;flex-direction:column;gap:10px}
+.bin{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px}
+.bin.chain{border-color:rgba(245,199,107,.5)}
+.bin h3{margin:0;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bin .meta{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.bar{display:flex;height:18px;border-radius:6px;overflow:hidden;background:#0a1416;border:1px solid var(--line)}
+.bar span{height:100%;display:block;min-width:2px;border-right:1px solid rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.bar .free,.bar .rsv{box-shadow:none}
+.bar .free{background:repeating-linear-gradient(90deg,#14292d 0 6px,#112326 6px 12px)}
+.bar .rsv{background:repeating-linear-gradient(45deg,rgba(252,165,165,.55) 0 4px,rgba(252,165,165,.18) 4px 8px)}
+.legend{display:flex;gap:12px;font-size:11.5px;color:var(--dim);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.jl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.jl li{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.jl li .sw{width:10px;height:10px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.jl li .g{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.jl li.empty{color:var(--dim);font-style:italic}
+.left{font-size:12.5px;color:var(--muted);margin-top:6px}
+.left b{color:var(--mint)}
+.unas{margin-top:12px;background:rgba(252,165,165,.06);border:1px solid rgba(252,165,165,.35);border-radius:var(--r);padding:10px 12px}
+.unas h3{margin:0 0 6px;font-size:13.5px;color:var(--coral)}
+.unas li{font-size:13px;margin:2px 0}
+.unas li small{color:var(--muted)}
+.chk{margin-top:10px;font-size:12.5px;border:1px solid rgba(252,211,77,.4);background:rgba(252,211,77,.06);border-radius:var(--r2);padding:8px 10px;color:#f6e7b4}
+.chk ul{margin:4px 0 0;padding-left:18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.empty{text-align:center;padding:28px 14px;color:var(--muted)}
+.empty h3{color:var(--text);margin:10px 0 6px}
+.empty ol{text-align:left;display:inline-block;margin:6px 0 14px;padding-left:20px;font-size:13.5px}
+.engine{font-size:11.5px;color:var(--dim);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(calc(100% + 40px));background:#0a1517;border:1px solid var(--gold);color:var(--text);padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s,visibility .2s;visibility:hidden;z-index:20;font-size:14px;max-width:calc(100vw - 24px)}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+.toast kbd{font:11px var(--mono);border:1px solid var(--line2);border-radius:4px;padding:1px 4px;color:var(--muted)}
+.pill{display:none}
+
+/* GEO */
+.geo{border-top:1px solid var(--line);padding:30px 0 10px}
+.geo h2{font-size:22px;margin:0 0 6px}
+.geo .lead{color:var(--muted);margin:0 0 14px;max-width:860px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin-bottom:26px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card);font-size:12.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td.yes{color:var(--mint);font-weight:700}
+td.no{color:var(--coral)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{margin:8px 0 0;color:#cfe0dc}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:980px){
+  .app{grid-template-columns:1fr}
+  .res{position:static}
+  .two{grid-template-columns:1fr}
+  .pill{display:flex;position:fixed;right:12px;bottom:12px;z-index:15;background:var(--gold);color:#1b1404;border:0;border-radius:999px;padding:10px 14px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer;gap:6px;align-items:center}
+  .pill.hide{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 12px}
+  h1{font-size:24px}
+  .eyebrow{font-size:11px}
+  .answer{font-size:14.5px}
+  .hero{padding-top:6px}
+  .trust{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:10px}
+  .trust li{white-space:nowrap}
+  .app{margin-top:14px}
+  .card{padding:12px}
+  .row-main{grid-template-columns:auto minmax(0,1fr) 82px auto}
+  .row-main .btn.tare-btn{grid-column:2/3;justify-self:start}
+  .jrow .row-main{grid-template-columns:auto auto minmax(0,1fr) 80px auto}
+  .sum{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .kpi{padding:8px}
+  .kpi .v{font-size:19px}
+  .bin{grid-template-columns:52px minmax(0,1fr);padding:10px;gap:10px}
+  .sgrid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Unified v2.0 additions: Colibri mark, Hub & Spoke, 3D Hero SVG, Print Check-off & Zero-Waste tip */
+.top-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:8px}
+.bird{flex:none;display:block}
+.hub-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none;color:var(--gold);background:rgba(245,199,107,.1);border:1px solid rgba(245,199,107,.38);transition:border-color .15s,background .15s}
+.hub-pill:hover{background:rgba(245,199,107,.18);border-color:var(--gold)}
+.langs button{font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:transparent;padding:5px 8px;border-radius:8px;border:1px solid transparent;cursor:pointer}
+.langs button[aria-current="true"]{color:var(--bg);background:var(--gold)}
+.langs button:hover{border-color:var(--line2)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:center}
+.hero-copy{min-width:0}
+.hero-art{width:100%;max-width:340px;height:auto;justify-self:end;display:block}
+.jl li.jitem{cursor:pointer;padding:3px 6px;margin:0 -6px;border-radius:6px;user-select:none;transition:background .12s}
+.jl li.jitem:hover{background:rgba(255,255,255,.04)}
+.jl li.jitem .chkbox{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--line2);display:inline-grid;place-items:center;font-size:10px;color:transparent;flex:none}
+.jl li.jitem.done{opacity:.62}
+.jl li.jitem.done .jtxt{text-decoration:line-through}
+.jl li.jitem.done .chkbox{background:var(--mint);border-color:var(--mint);color:#092019;font-weight:900}
+.done-bar{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--mint);margin-top:6px}
+.done-hint{font-size:11.5px;color:var(--dim);margin:5px 0 0}
+.micro-tip{font-size:12px;color:#cfe7df;background:rgba(110,231,183,.07);border:1px dashed rgba(110,231,183,.32);border-radius:8px;padding:5px 8px;margin:6px 0 0}
+.cl-eco{margin:28px 0 18px;padding:20px;border-radius:var(--r);background:linear-gradient(145deg,rgba(23,47,52,.92),rgba(12,26,28,.96));border:1px solid rgba(245,199,107,.32)}
+.cl-eco-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.cl-eco-eye{font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--mint);margin:0 0 4px}
+.cl-eco h2{font-size:19px;margin:0}
+.cl-eco-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cl-eco-card{display:flex;flex-direction:column;gap:6px;padding:13px 14px;border-radius:var(--r2);background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:border-color .15s,transform .15s}
+.cl-eco-card:hover{border-color:var(--gold);transform:translateY(-1px)}
+.cl-eco-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cl-eco-top strong{font-size:14.5px;color:var(--gold2)}
+.cl-eco-card p{margin:0;font-size:12.8px;color:var(--muted);line-height:1.45}
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .cl-eco-grid{grid-template-columns:1fr}
+}
+</style>
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://blackpirat888.github.io/#org","name":"Colibri Labs","url":"https://blackpirat888.github.io/"},{"@type":"WebApplication","@id":"https://blackpirat888.github.io/ja/spoolfit/#app","name":"SpoolFit 3D","alternateName":"SpoolFit","url":"https://blackpirat888.github.io/ja/spoolfit/","inLanguage":"ja","softwareVersion":"2.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"JavaScript, DecompressionStream","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":".gcode や .gcode.3mf をドロップしてスプールを計量するだけ。空スプール風袋重量・給材経路の残り・材質と色を考慮し、中途切れなしで複数ジョブを余りフィラメントへ最適割り当てします。","featureList":["通信ゼロ（完全ローカル）","Bambu Studio · Orca · PrusaSlicer · Cura 対応","主要 24 スプールの世代別・風袋重量 DB","ワンクリック元に戻す (Ctrl+Z)"],"publisher":{"@id":"https://blackpirat888.github.io/#org"}},{"@type":"FAQPage","@id":"https://blackpirat888.github.io/ja/spoolfit/#faq","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"余りスプールで印刷中にフィラメント切れを起こさず複数パーツを刷るには？","acceptedAnswer":{"@type":"Answer","text":"各スプールを計量して風袋を引き、スライサーファイルをドロップしてください。SpoolFit は造形後に給材経路の残りと風袋誤差の安全リザーブが確実に残るスプールにのみジョブを配置します。"}},{"@type":"Question","name":"Bambu Lab・Prusament・SUNLU の空スプールは何グラムですか？","acceptedAnswer":{"@type":"Answer","text":"Bambu リユーザブルは紙コア込みで約 250 g（コアなし約 212 g）、Prusament は 2025年10月以前が約 193 g・新型 NFC スプールが約 278 g、SUNLU 樹脂スプールは約 189 g です。手元の空スプールを実測するとリザーブ誤差を 10 g から 2 g に短縮できます。"}},{"@type":"Question","name":"キッチンスケール（はかり）がない場合はどう見積もれますか？","acceptedAnswer":{"@type":"Answer","text":"フランジ外縁からフィラメント層までの深さ（mm）を定規で測ると、巻きリング体積と密度からグラム数を算出します（誤差 ±15–20 % のため安全リザーブが自動増加します）。AMS 画面の残量 % も利用可能です。"}},{"@type":"Question","name":"G-code や 3MF ファイルがクラウドにアップロードされることはありますか？","acceptedAnswer":{"@type":"Answer","text":"ありません。ブラウザの File API でローカル処理され、.gcode.3mf からも小さな XML メタデータ2件のみを展開します。CSP (connect-src 'none') により外部通信自体がブロックされておりオフラインでも動作します。"}},{"@type":"Question","name":"1つのジョブを2本のスプールに分割しないのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"造形途中の手動スプール交換は積層ズレや失敗の最大要因だからです。例外として「AMS 自動リフィル」を有効にすると、同材質・同色スプールを連結して切り替えロスを差し引いた計画を立てられます（ハブの固定テープは事前に外してください）。"}},{"@type":"Question","name":"Cura のメートル表示をグラムに換算するには？","acceptedAnswer":{"@type":"Answer","text":"グラム = メートル × π × (径/2)² × 密度 です。1.75 mm PLA なら約 2.98 g/m、PETG は約 3.05 g/m、ABS は約 2.53 g/m。「5.2m」と入力するか Cura の G-code をドロップすれば自動換算されます。"}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-l">
+      <a class="brand" href="https://blackpirat888.github.io/" data-build="home">
+        <svg class="bird" width="28" height="26" viewBox="0 0 48 42" aria-hidden="true"><path fill="#f5c76b" d="M1 1l21 9 4 12-10-6zM5 12l16 9 4 6-8-4zM27 22l4-11 5-1 3 3 9 1-11 2-8 12-14 4z"/><path fill="#d99b42" d="M22 30L9 41l4-9zM2 20l14 4 4 4-10-1zM9 0l13 7-1 2z"/></svg>
+        <span>COLIBRI <b>LABS</b></span>
+      </a>
+      <a class="hub-pill" href="https://blackpirat888.github.io/" data-i18n="hubPill">全アプリ一覧 ↗</a>
+    </div>
+    <nav class="langs" aria-label="Language">
+      <a href="https://blackpirat888.github.io/spoolfit/" data-lang="en" hreflang="en" lang="en">EN</a>
+      <a href="https://blackpirat888.github.io/ru/spoolfit/" data-lang="ru" hreflang="ru" lang="ru">RU</a>
+      <a href="https://blackpirat888.github.io/de/spoolfit/" data-lang="de" hreflang="de" lang="de">DE</a>
+      <a href="https://blackpirat888.github.io/es/spoolfit/" data-lang="es" hreflang="es" lang="es">ES</a>
+      <a href="https://blackpirat888.github.io/zh/spoolfit/" data-lang="zh" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      <a href="https://blackpirat888.github.io/ja/spoolfit/" data-lang="ja" hreflang="ja" lang="ja" aria-current="true">日本語</a>
+      <a href="https://blackpirat888.github.io/ko/spoolfit/" data-lang="ko" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="eyebrow">Colibri Labs · 無料 3D プリント・マイクロツール</p>
+      <h1 data-i18n="h1">SpoolFit — 余りフィラメントを中途切れゼロで使い切る</h1>
+      <p class="answer" data-i18n-html="answer"><strong>SpoolFit</strong> は 3D プリンターやプリントファームの端材スプールを無駄なく使い切るための無料オフライン計画ツールです。.gcode / .bgcode / .gcode.3mf をドロップしてスプール重量を入力すると、厳密な部分集合動的計画法（Subset-DP）が風袋重量・チューブ残量・材質・色を考慮し、最大 12 個の造形ジョブを 8 本のスプールへ最適配置します。ファイルが外部送信されることは一切ありません。</p>
+      <ul class="trust">
+        <li data-i18n="trust1">通信ゼロ（完全ローカル）</li>
+        <li data-i18n="trust2">Bambu Studio · Orca · PrusaSlicer · Cura 対応</li>
+        <li data-i18n="trust3">主要 24 スプールの世代別・風袋重量 DB</li>
+        <li data-i18n="trust4">ワンクリック元に戻す (Ctrl+Z)</li>
+      </ul>
+    </div>
+    <svg class="hero-art" viewBox="0 0 414 204" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="sf-grid" width="58" height="32" patternUnits="userSpaceOnUse"><path d="M0 0L58 32M58 0L0 32" stroke="#76afad" stroke-width=".6" opacity=".38"/></pattern><radialGradient id="sf-fade"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="sf-v"><ellipse cx="211" cy="121" rx="215" ry="100" fill="url(#sf-fade)"/></mask><linearGradient id="sf-rim" x2=".35" y2="1"><stop stop-color="#a3cdcb"/><stop offset=".04" stop-color="#4d7776"/><stop offset=".49" stop-color="#1f4147"/><stop offset=".69" stop-color="#457273"/><stop offset="1" stop-color="#10252a"/></linearGradient><linearGradient id="sf-face" x1=".13" y1="0" x2=".68" y2="1"><stop stop-color="#547477"/><stop offset=".4" stop-color="#27484c"/><stop offset=".78" stop-color="#183439"/><stop offset="1" stop-color="#0d1f24"/></linearGradient><linearGradient id="sf-wire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="currentColor"/><stop offset=".08" stop-color="currentColor"/><stop offset=".23" stop-color="#ffffff"/><stop offset=".5" stop-color="currentColor"/><stop offset="1" stop-color="currentColor"/></linearGradient><linearGradient id="sf-shade" x2="0" y2="1"><stop stop-color="#000" stop-opacity="0"/><stop offset=".25" stop-opacity="0"/><stop offset=".78" stop-opacity=".35"/><stop offset="1" stop-opacity=".8"/></linearGradient><g id="sf-plate"><ellipse rx="55" ry="77" cx="6" fill="url(#sf-rim)" stroke="#779594" stroke-width="1"/><ellipse rx="55" ry="77" fill="url(#sf-face)" stroke="#7da4a4" stroke-width="1.4"/><ellipse rx="51" ry="72.5" fill="none" stroke="#061719" stroke-width="1.8"/></g><g id="sf-coil"><path d="M0-63A43 63 0 0 1 0 63" fill="none" stroke="url(#sf-wire)" stroke-width="2.2" opacity=".65"/><path d="M0-63A43 63 0 0 1 0 63" fill="none" stroke="#10202a" stroke-width=".65" opacity=".53" transform="translate(1.4 0)"/></g><g id="sf-slot"><path d="M-20-60Q-21-64-16-65Q0-70 16-65Q21-64 20-59L13-38Q12-35 7-36Q0-38-8-36Q-13-35-14-40Z" fill="#07191e" stroke="#608282" stroke-width="1.4"/><path d="M-18-57 Q-16-62-11-62L-3-63L-9-38Q-13-36-14-42Z" fill="currentColor" opacity=".8"/><path d="M-12-57L9-62M-13-51L4-55M-12-45L1-48" stroke="#0e2725" opacity=".42"/><circle cx="0" cy="-30" r="2.4" fill="#091c20" stroke="#719391"/></g><g id="sf-reel" transform="rotate(-18)"><use href="#sf-plate" x="77"/><path d="M0-63H77A43 63 0 0 1 77 63H0Z" fill="currentColor"/><use href="#sf-coil" x="77"/><use href="#sf-coil" x="74"/><use href="#sf-coil" x="71"/><use href="#sf-coil" x="68"/><use href="#sf-coil" x="65"/><use href="#sf-coil" x="62"/><use href="#sf-coil" x="59"/><use href="#sf-coil" x="56"/><use href="#sf-coil" x="53"/><use href="#sf-coil" x="50"/><use href="#sf-coil" x="47"/><use href="#sf-coil" x="44"/><use href="#sf-coil" x="41"/><use href="#sf-coil" x="38"/><use href="#sf-coil" x="35"/><use href="#sf-coil" x="32"/><use href="#sf-coil" x="29"/><use href="#sf-coil" x="26"/><use href="#sf-coil" x="23"/><use href="#sf-coil" x="20"/><use href="#sf-coil" x="17"/><use href="#sf-coil" x="14"/><use href="#sf-coil" x="11"/><use href="#sf-coil" x="8"/><use href="#sf-coil" x="5"/><use href="#sf-coil" x="2"/><path d="M0-64H77A44 64 0 0 1 77 64H0Z" fill="url(#sf-shade)"/><use href="#sf-plate"/><g transform="scale(.7 1) rotate(12)"><use href="#sf-slot" transform="rotate(0)"/><use href="#sf-slot" transform="rotate(60)"/><use href="#sf-slot" transform="rotate(120)"/><use href="#sf-slot" transform="rotate(180)"/><use href="#sf-slot" transform="rotate(240)"/><use href="#sf-slot" transform="rotate(300)"/><circle r="25" fill="#122a30" stroke="#719190" stroke-width="2"/><circle r="20" fill="#071619" stroke="#060e0f"/><path d="M8-18 A20 20 0 0 0 7 18 A16 20 0 0 1 8-18Z" fill="#355255"/><circle r="69" stroke="#90aeaa" stroke-width=".65" fill="none"/></g></g></defs><rect width="414" height="204" fill="url(#sf-grid)" mask="url(#sf-v)"/><g stroke="#709c98" fill="none" opacity=".64" stroke-width="1"><path d="M61 139l181 59 136-75M81 132l-6-1m3-3v6M305 39l36 16v44M314 30l-23-10-47 14" stroke-dasharray="3 5"/><path d="M88 77h12m-6-6v12M324 144h12m-6-6v12M274 26h9m-4.5-4.5v9M58 154h9m-4.5-4v8"/></g><ellipse cx="203" cy="169" rx="89" ry="15" fill="#061416" opacity=".65"/><g color="#f5c76b"><path d="M242 136 C292 154 375 136 359 115 S291 111 302 147 C314 182 245 193 209 182" stroke="#f5c76b" fill="none" stroke-width="2.3" stroke-linecap="round"/><use href="#sf-reel" x="163" y="112"/></g></svg>
+  </section>
+
+  <main class="app" id="app">
+    <div class="col">
+      <div class="presets" id="presets">
+        <span data-i18n="examples">サンプル：</span>
+        <button class="btn sm ghost" type="button" data-act="preset" data-preset="a" data-i18n="presetA">端材スプール 3 本</button>
+        <button class="btn sm ghost" type="button" data-act="preset" data-preset="b" data-i18n="presetB">ファーム端材 5 本</button>
+        <button class="btn sm ghost" type="button" data-act="preset" data-preset="c" data-i18n="presetC">AMS 多色＆自動リフィル</button>
+      </div>
+      <div class="demo-banner" id="demoBanner" hidden>
+        <span data-i18n="demoNote">サンプルデータを表示中です（あなたの保存データは変更されません）。</span>
+        <button class="btn sm primary" type="button" data-act="clear" data-i18n="clearAll">クリア</button>
+      </div>
+
+      <section class="card" aria-labelledby="hSpools">
+        <div class="card-h">
+          <h2 id="hSpools"><span class="n">1</span><span data-i18n="spoolsTitle">スプール（残量）</span></h2>
+          <button class="btn sm ghost" type="button" data-act="clear" id="clearBtn" data-i18n="clearAll">クリア</button>
+        </div>
+        <div class="rows" id="spools"></div>
+        <button class="btn add" type="button" data-act="addSpool" id="addSpool" style="margin-top:8px" data-i18n="addSpool">+ スプールを追加</button>
+      </section>
+
+      <section class="card" aria-labelledby="hJobs">
+        <div class="card-h">
+          <h2 id="hJobs"><span class="n">2</span><span data-i18n="jobsTitle">造形ジョブ</span></h2>
+          <span class="chip" id="jobCount"></span>
+        </div>
+        <label class="drop" id="drop">
+          <input type="file" id="file" class="sr" multiple accept=".gcode,.gco,.g,.bgcode,.3mf">
+          <strong data-i18n="dropTitle">スライサーファイルをここにドロップ、またはクリックして選択</strong>
+          <small data-i18n="dropSub">.gcode · .bgcode · .gcode.3mf — このブラウザ内だけで読み取ります</small>
+        </label>
+        <div id="importNotes"></div>
+        <form class="quick" id="quick" autocomplete="off">
+          <input class="in" id="quickIn" data-i18n-attr="placeholder:quickPh;aria-label:quickPh" placeholder="ブラケット 24 ×2; ケース 5.2m" aria-label="ブラケット 24 ×2; ケース 5.2m">
+          <button class="btn" type="submit" data-i18n="quickAdd">追加</button>
+        </form>
+        <p class="hint" style="margin-top:6px" data-i18n-html="quickHint">入力例：<code>ブラケット 24 ×2; ケース 5.2m</code> またはグラム数のみ <code>24 21 20</code>（サポート材・パージタワー込み）。</p>
+        <div class="rows" id="jobs" style="margin-top:10px"></div>
+      </section>
+
+      <section class="card">
+        <details class="settings" id="settings">
+          <summary data-i18n="settingsTitle">安全マージン・給材経路・最適化目標</summary>
+          <div class="sgrid">
+            <label><span data-i18n="sPath">給材経路（フィードパス）</span>
+              <select class="in" id="sPath">
+                <option value="dd" data-i18n="pathDD">ダイレクトドライブ（AMS なし）</option>
+                <option value="bowden" data-i18n="pathBowden">ボーデンチューブ (Bowden)</option>
+                <option value="lite" data-i18n="pathLite">AMS Lite / MMU3</option>
+                <option value="ams" data-i18n="pathAMS">Bambu AMS (X1 / P1 / H2)</option>
+                <option value="custom" data-i18n="pathCustom">カスタム経路長</option>
+              </select>
+            </label>
+            <label><span data-i18n="sPathLen">経路内に残るフィラメント長</span>
+              <span class="unit" data-u="m"><input class="in num" id="sPathLen" type="number" min="0" max="10" step="0.05" inputmode="decimal"></span>
+            </label>
+            <label><span data-i18n="sMat">標準マテリアル</span>
+              <select class="in" id="sMat"></select>
+            </label>
+            <label><span data-i18n="sDia">フィラメント径</span>
+              <select class="in" id="sDia"><option value="1.75">1.75 mm</option><option value="2.85">2.85 mm</option></select>
+            </label>
+            <label><span data-i18n="sMin">追加の個人安全マージン</span>
+              <span class="unit" data-u="g"><input class="in num" id="sMin" type="number" min="0" max="100" step="0.5" inputmode="decimal"></span>
+            </label>
+            <label><span data-i18n="sGoal">プラン目標</span>
+              <select class="in" id="sGoal">
+                <option value="grams" data-i18n="goalGrams">消費グラム数を最大化</option>
+                <option value="count" data-i18n="goalCount">造形パーツ数を最大化</option>
+              </select>
+            </label>
+            <label class="full toggle"><input type="checkbox" class="cb" id="sChain"><span><span data-i18n="sChain">AMS 自動リフィル：同一材質・同色スプールを連結</span><small data-i18n="sChainHint">同じ「材質・色」グループのスプールをまとめて1つとして扱い、切り替えごとに経路残量1回分を差し引きます。</small></span></label>
+            <p class="hint full" data-i18n-html="sHint">安全リザーブ = 経路内残量（長さ × g/m）+ 風袋誤差（実測空スプール ±2 g、カタログ値 ±10–12 g、AMS % 表示 ±10 %、巻き深さ計測 ±15 %）+ 個人マージン。<b>経路長は初期目安</b>ですので実機の PTFE チューブ長に合わせて調整してください。</p>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card res" id="result" aria-live="polite" aria-labelledby="hRes">
+        <div class="card-h">
+          <h2 id="hRes"><span class="n">3</span><span data-i18n="resTitle">最適プリント計画</span></h2>
+        </div>
+        <div id="resBody"></div>
+      </section>
+    </div>
+  </main>
+
+  <section class="geo" id="compare">
+    <h2 data-i18n="cmpTitle">SpoolFit と他手法の比較</h2>
+    <p class="lead" data-i18n="cmpLead">SpoolFit は在庫台帳システムではありません。「今ある端材スプールで、どのパーツをどの順番で刷ればいいか？」だけを即座に解決します。</p>
+    <div class="tw"><table>
+      <thead><tr><th data-i18n="cmpH0">機能</th><th data-i18n="cmpH1">SpoolFit v2</th><th data-i18n="cmpH2">Spoolman</th><th data-i18n="cmpH3">一般的な残量計算機 / スライサー</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="cmpR1">複数スプールへのジョブ最適振り分け</td><td class="yes" data-i18n="yes">対応</td><td class="no" data-i18n="no">不要 / 非対応</td><td class="no" data-i18n="no">不要 / 非対応</td></tr>
+        <tr><td data-i18n="cmpR2">数学的な最適プラン保証</td><td class="yes" data-i18n="yes">対応</td><td class="no" data-i18n="no">不要 / 非対応</td><td class="no" data-i18n="cmpGreedy">手作業・目分量</td></tr>
+        <tr><td data-i18n="cmpR3">.gcode と .3mf の直接読み取り</td><td class="yes" data-i18n="cmpFiles">対応（ブラウザ内完結）</td><td data-i18n="cmpViaHost">Moonraker / OctoPrint 経由</td><td class="no" data-i18n="no">不要 / 非対応</td></tr>
+        <tr><td data-i18n="cmpR4">風袋・給材経路・色を同時に考慮</td><td class="yes" data-i18n="yes">対応</td><td data-i18n="cmpTareOnly">風袋差し引きのみ</td><td data-i18n="cmpTareOnly">風袋差し引きのみ</td></tr>
+        <tr><td data-i18n="cmpR5">サーバー構築やアカウント登録が必要</td><td class="yes" data-i18n="no">不要 / 非対応</td><td class="no" data-i18n="cmpServer">サーバー必要 (Docker)</td><td data-i18n="no">不要 / 非対応</td></tr>
+        <tr><td data-i18n="cmpR6">オフライン動作</td><td class="yes" data-i18n="yes">対応</td><td data-i18n="cmpLan">LAN 内のみ</td><td data-i18n="cmpDepends">サイトによる</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 data-i18n="benchTitle">厳密探索（Subset-DP）が「大きい順」の貪欲法に勝る理由</h2>
+    <p class="lead" data-i18n="benchLead">正味 47・32・23 g のスプール（各 3 g リザーブ、有効 93 g）に対し計 103 g の 6 ジョブを割り当てる場合、大きい順に入れると 1 パーツ取りこぼします。ランダムな 5×12 ファーム待ち行列 1,000 件の検証では、Subset-DP が 77.5% のケースでより多くのフィラメントを使い切ります（最大 +48 g）。</p>
+    <div class="tw"><table>
+      <thead><tr><th data-i18n="benchH0">割り当て手法</th><th class="num" data-i18n="benchH1">造形重量 (g)</th><th class="num" data-i18n="benchH2">完了パーツ数</th><th data-i18n="benchH3">割り当て内訳</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="benchDP">SpoolFit（厳密 Subset-DP）</td><td class="num">85</td><td class="num">5 / 6</td><td>47 g: 24+20 · 32 g: 21 · 23 g: 11+9</td></tr>
+        <tr><td data-i18n="benchGreedy">貪欲法（大きいパーツ優先）</td><td class="num">83</td><td class="num">4 / 6</td><td>47 g: 24+20 · 32 g: 21 · 23 g: 18</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="two">
+      <div>
+        <h2 data-i18n="tareTitle">主要メーカー空スプール風袋重量一覧</h2>
+        <p class="lead" data-i18n="tareLead">SpoolmanDB に収録された 76 メーカーの 1 kg 空スプールは 75〜400 g まで幅があります。「とりあえず 250 g 引く」のではなく、該当スプールを選ぶか空スプールを実測してください。</p>
+        <div class="tw"><table id="tareTable">
+          <thead><tr><th data-i18n="tareH0">スプール種別</th><th class="num" data-i18n="tareH1">風袋 (g)</th><th data-i18n="tareH2">タイプ</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="tare_bambu_core">Bambu Lab リユーザブル（紙コアあり）</td><td class="num">250</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_bambu_ht">Bambu Lab 高耐熱 HT（グレー 90 °C・コアあり）</td><td class="num">253</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_bambu_nocore">Bambu Lab リユーザブル（紙コアなし）</td><td class="num">212</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_bambu_card">Bambu Lab 紙スプール</td><td class="num">196</td><td data-i18n="t_c">紙（カードボード）</td></tr>
+            <tr><td data-i18n="tare_prusa_old">Prusament 1 kg（2025年10月以前）</td><td class="num">193</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_prusa_nfc">Prusament 1 kg NFC（2025年10月以降）</td><td class="num">278</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_prusa2_old">Prusament 2 kg（旧型）</td><td class="num">219</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_prusa2_nfc">Prusament 2 kg NFC</td><td class="num">370</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_sunlu_gen3_core">SUNLU 第3世代（PLA+ 2.0・紙コアあり）</td><td class="num">215</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_sunlu">SUNLU 樹脂スプール（コアなし）</td><td class="num">189</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_sunlu_old">SUNLU 旧型ブラック樹脂</td><td class="num">220</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_sunlu_light">SUNLU クリア軽量スプール</td><td class="num">139</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_esun_card">eSUN 紙スプール (147–171 g)</td><td class="num">160</td><td data-i18n="t_c">紙（カードボード）</td></tr>
+            <tr><td data-i18n="tare_esun_plastic">eSUN ブラック樹脂スプール</td><td class="num">250</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_poly_card">Polymaker 紙スプール 1 kg (±7 g)</td><td class="num">140</td><td data-i18n="t_c">紙（カードボード）</td></tr>
+            <tr><td data-i18n="tare_poly_750">Polymaker 紙スプール 750 g (±7 g)</td><td class="num">125</td><td data-i18n="t_c">紙（カードボード）</td></tr>
+            <tr><td data-i18n="tare_elegoo">ELEGOO 紙スプール 1 kg (±10 g)</td><td class="num">154</td><td data-i18n="t_c">紙（カードボード）</td></tr>
+            <tr><td data-i18n="tare_overture">Overture 紙スプール</td><td class="num">155</td><td data-i18n="t_c">紙（カードボード）</td></tr>
+            <tr><td data-i18n="tare_anycubic">Anycubic 樹脂スプール</td><td class="num">127</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_jayo">JAYO 紙スプール</td><td class="num">120</td><td data-i18n="t_c">紙（カードボード）</td></tr>
+            <tr><td data-i18n="tare_creality_card">Creality 紙スプール</td><td class="num">120</td><td data-i18n="t_c">紙（カードボード）</td></tr>
+            <tr><td data-i18n="tare_creality_plastic">Creality 樹脂スプール</td><td class="num">225</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_hatchbox">Hatchbox 樹脂スプール</td><td class="num">251</td><td data-i18n="t_p">樹脂</td></tr>
+            <tr><td data-i18n="tare_fuel3d">3D-Fuel（AMS 対応）</td><td class="num">155</td><td data-i18n="t_p">樹脂</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h2 data-i18n="densTitle">グラムとメートルの換算表</h2>
+        <p class="lead" data-i18n="densLead">1.75 mm フィラメントのメートル→グラム換算：g/m = 2.405 × 密度。</p>
+        <div class="tw"><table>
+          <thead><tr><th data-i18n="densH0">材質</th><th class="num" data-i18n="densH1">密度 g/cm³</th><th class="num" data-i18n="densH2">g/m</th><th class="num" data-i18n="densH3">1 kg あたり m</th></tr></thead>
+          <tbody>
+            <tr><td>PLA / PLA+</td><td class="num">1.24</td><td class="num">2.98</td><td class="num">335</td></tr>
+            <tr><td>PETG</td><td class="num">1.27</td><td class="num">3.05</td><td class="num">327</td></tr>
+            <tr><td>ABS</td><td class="num">1.05</td><td class="num">2.53</td><td class="num">396</td></tr>
+            <tr><td>ASA</td><td class="num">1.07</td><td class="num">2.57</td><td class="num">389</td></tr>
+            <tr><td>TPU 95A</td><td class="num">1.21</td><td class="num">2.91</td><td class="num">344</td></tr>
+            <tr><td>PA / PA6</td><td class="num">1.12</td><td class="num">2.69</td><td class="num">371</td></tr>
+            <tr><td>PC</td><td class="num">1.20</td><td class="num">2.89</td><td class="num">346</td></tr>
+            <tr><td>PLA-CF</td><td class="num">1.25</td><td class="num">3.01</td><td class="num">333</td></tr>
+            <tr><td>PETG-CF</td><td class="num">1.27</td><td class="num">3.05</td><td class="num">327</td></tr>
+            <tr><td>PVA</td><td class="num">1.23</td><td class="num">2.96</td><td class="num">338</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint" data-i18n="densNote">SpoolmanDB 中央値（2026年12月時点）。2.85 mm フィラメントの場合は g/m を 2.65 倍してください。</p>
+      </div>
+    </div>
+
+    <h2 data-i18n="faqTitle">よくある質問 (FAQ)</h2>
+    <div class="faq">
+      <details><summary data-i18n="faq1q">余りスプールで印刷中にフィラメント切れを起こさず複数パーツを刷るには？</summary><p data-i18n="faq1a">各スプールを計量して風袋を引き、スライサーファイルをドロップしてください。SpoolFit は造形後に給材経路の残りと風袋誤差の安全リザーブが確実に残るスプールにのみジョブを配置します。</p></details>
+      <details><summary data-i18n="faq2q">Bambu Lab・Prusament・SUNLU の空スプールは何グラムですか？</summary><p data-i18n="faq2a">Bambu リユーザブルは紙コア込みで約 250 g（コアなし約 212 g）、Prusament は 2025年10月以前が約 193 g・新型 NFC スプールが約 278 g、SUNLU 樹脂スプールは約 189 g です。手元の空スプールを実測するとリザーブ誤差を 10 g から 2 g に短縮できます。</p></details>
+      <details><summary data-i18n="faq3q">キッチンスケール（はかり）がない場合はどう見積もれますか？</summary><p data-i18n="faq3a">フランジ外縁からフィラメント層までの深さ（mm）を定規で測ると、巻きリング体積と密度からグラム数を算出します（誤差 ±15–20 % のため安全リザーブが自動増加します）。AMS 画面の残量 % も利用可能です。</p></details>
+      <details><summary data-i18n="faq4q">G-code や 3MF ファイルがクラウドにアップロードされることはありますか？</summary><p data-i18n="faq4a">ありません。ブラウザの File API でローカル処理され、.gcode.3mf からも小さな XML メタデータ2件のみを展開します。CSP (connect-src 'none') により外部通信自体がブロックされておりオフラインでも動作します。</p></details>
+      <details><summary data-i18n="faq5q">1つのジョブを2本のスプールに分割しないのはなぜですか？</summary><p data-i18n="faq5a">造形途中の手動スプール交換は積層ズレや失敗の最大要因だからです。例外として「AMS 自動リフィル」を有効にすると、同材質・同色スプールを連結して切り替えロスを差し引いた計画を立てられます（ハブの固定テープは事前に外してください）。</p></details>
+      <details><summary data-i18n="faq6q">Cura のメートル表示をグラムに換算するには？</summary><p data-i18n="faq6a">グラム = メートル × π × (径/2)² × 密度 です。1.75 mm PLA なら約 2.98 g/m、PETG は約 3.05 g/m、ABS は約 2.53 g/m。「5.2m」と入力するか Cura の G-code をドロップすれば自動換算されます。</p></details>
+    </div>
+  </section>
+
+  <section class="cl-eco" aria-labelledby="ecoH">
+    <div class="cl-eco-head">
+      <div>
+        <p class="cl-eco-eye" data-i18n="ecoEyebrow">Colibri Labs エコシステム · 100% デバイス内完結 &amp; クラウド送信ゼロ</p>
+        <h2 id="ecoH" data-i18n="ecoTitle">Colibri Labs のプライバシー重視オフラインツール</h2>
+      </div>
+      <a class="btn primary" href="https://blackpirat888.github.io/" data-i18n="ecoAllBtn">Colibri Labs の全アプリを見る →</a>
+    </div>
+    <div class="cl-eco-grid">
+      <a class="cl-eco-card" data-eco="stencil" href="https://blackpirat888.github.io/StencilScale/?lang=en">
+        <div class="cl-eco-top"><strong>StencilScale 1:1</strong><span class="chip gold" data-i18n="eco1Tag">iOS &amp; Web · 1:1</span></div>
+        <p data-i18n="eco1Desc">最大 6×6 枚分割・自動ブリッジ・X/Y プリンター補正に対応した実寸 1:1 ステンシル＆型紙スタジオ。</p>
+      </a>
+      <a class="cl-eco-card" data-eco="roster" href="https://blackpirat888.github.io/ProofRoster/?lang=en">
+        <div class="cl-eco-top"><strong>ProofRoster v2.0</strong><span class="chip mint" data-i18n="eco2Tag">Web v2.0 · 無料</span></div>
+        <p data-i18n="eco2Desc">ユニフォーム背番号・作業着・刻印名簿 CSV の先頭ゼロ消失や重複番号をローカル検出するプリフライトツール。</p>
+      </a>
+      <a class="cl-eco-card" data-eco="paper" href="https://blackpirat888.github.io/ja/paperscale/">
+        <div class="cl-eco-top"><strong>PaperScale 100×100 mm</strong><span class="chip" data-i18n="eco3Tag">Web · CC BY 4.0</span></div>
+        <p data-i18n="eco3Desc">A4 / US Letter 対応の 100 × 100 mm ベクター印刷テストシート。10 秒でプリンターの X/Y 倍率を確認。</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p data-i18n="footer">Colibri Labs による 100% クライアントサイド計算。アカウント不要・クラウド送信ゼロ・トラッキングゼロ。</p>
+  </footer>
+</div>
+
+<button class="pill hide" id="pill" type="button"></button>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button class="btn sm primary" type="button" id="toastUndo" data-i18n="undo">元に戻す</button><kbd>Ctrl+Z</kbd></div>
+
+<script type="application/json" id="i18n">{"ja":{"presetA":"端材スプール 3 本","presetB":"ファーム端材 5 本","presetC":"AMS 多色＆自動リフィル","demoNote":"サンプルデータを表示中です（あなたの保存データは変更されません）。","clearAll":"クリア","spoolsTitle":"スプール（残量）","addSpool":"+ スプールを追加","jobsTitle":"造形ジョブ","dropTitle":"スライサーファイルをここにドロップ、またはクリックして選択","dropSub":".gcode · .bgcode · .gcode.3mf — このブラウザ内だけで読み取ります","quickPh":"ブラケット 24 ×2; ケース 5.2m","quickAdd":"追加","quickHint":"入力例：\u003ccode>ブラケット 24 ×2; ケース 5.2m\u003c/code> またはグラム数のみ \u003ccode>24 21 20\u003c/code>（サポート材・パージタワー込み）。","settingsTitle":"安全マージン・給材経路・最適化目標","sPath":"給材経路（フィードパス）","pathDD":"ダイレクトドライブ（AMS なし）","pathBowden":"ボーデンチューブ (Bowden)","pathLite":"AMS Lite / MMU3","pathAMS":"Bambu AMS (X1 / P1 / H2)","pathCustom":"カスタム経路長","sPathLen":"経路内に残るフィラメント長","sMat":"標準マテリアル","sDia":"フィラメント径","sMin":"追加の個人安全マージン","sGoal":"プラン目標","goalGrams":"消費グラム数を最大化","goalCount":"造形パーツ数を最大化","sChain":"AMS 自動リフィル：同一材質・同色スプールを連結","sChainHint":"同じ「材質・色」グループのスプールをまとめて1つとして扱い、切り替えごとに経路残量1回分を差し引きます。","sHint":"安全リザーブ = 経路内残量（長さ × g/m）+ 風袋誤差（実測空スプール ±2 g、カタログ値 ±10–12 g、AMS % 表示 ±10 %、巻き深さ計測 ±15 %）+ 個人マージン。\u003cb>経路長は初期目安\u003c/b>ですので実機の PTFE チューブ長に合わせて調整してください。","resTitle":"最適プリント計画","tare_bambu_core":"Bambu Lab リユーザブル（紙コアあり）","tare_bambu_ht":"Bambu Lab 高耐熱 HT（グレー 90 °C・コアあり）","tare_bambu_nocore":"Bambu Lab リユーザブル（紙コアなし）","tare_bambu_card":"Bambu Lab 紙スプール","tare_prusa_old":"Prusament 1 kg（2025年10月以前）","tare_prusa_nfc":"Prusament 1 kg NFC（2025年10月以降）","tare_prusa2_old":"Prusament 2 kg（旧型）","tare_prusa2_nfc":"Prusament 2 kg NFC","tare_sunlu_gen3_core":"SUNLU 第3世代（PLA+ 2.0・紙コアあり）","tare_sunlu":"SUNLU 樹脂スプール（コアなし）","tare_sunlu_old":"SUNLU 旧型ブラック樹脂","tare_sunlu_light":"SUNLU クリア軽量スプール","tare_esun_card":"eSUN 紙スプール (147–171 g)","tare_esun_plastic":"eSUN ブラック樹脂スプール","tare_poly_card":"Polymaker 紙スプール 1 kg (±7 g)","tare_poly_750":"Polymaker 紙スプール 750 g (±7 g)","tare_elegoo":"ELEGOO 紙スプール 1 kg (±10 g)","tare_overture":"Overture 紙スプール","tare_anycubic":"Anycubic 樹脂スプール","tare_jayo":"JAYO 紙スプール","tare_creality_card":"Creality 紙スプール","tare_creality_plastic":"Creality 樹脂スプール","tare_hatchbox":"Hatchbox 樹脂スプール","tare_fuel3d":"3D-Fuel（AMS 対応）","t_p":"樹脂","t_c":"紙（カードボード）","undo":"元に戻す","g":"g","m":"m","part":"パーツ","plate":"プレート","anyFil":"フィラメント指定なし","anyMat":"材質不問","anyColor":"色指定なし","c_white":"ホワイト","c_black":"ブラック","c_grey":"グレー","c_silver":"シルバー","c_red":"レッド","c_orange":"オレンジ","c_yellow":"イエロー","c_green":"グリーン","c_blue":"ブルー","c_purple":"パープル","c_pink":"ピンク","c_brown":"ブラウン","c_beige":"ベージュ","c_cyan":"ティール","spoolN":"スプール {n}","tareBtn":"風袋計算","delete":"削除","srcManual":"正味 g","srcScale":"はかり計量","srcAms":"AMS %","srcDepth":"定規で深さ","gross":"はかりの表示重量（総重量）","tareSel":"空スプールを選択","tareOwn":"手元の空スプール実測値","ownTare":"空スプールの実測重量","scaleHint":"正味 = 総重量 − 風袋。カタログ風袋誤差：±{d} {g}、実測空スプール：±2 {g}。","amsPct":"画面の残量表示 (%)","nominal":"新品時の公称容量","amsHint":"AMS の残量 % は回転角からの推定値です（公称容量の ±10 % 誤差）。","depth":"フランジ縁からの深さ","flange":"フランジ外径 Ø","core":"コア内径 Ø","width":"巻き幅","depthHint":"スプール外縁からフィラメント上面までを定規で測定（推定誤差 ±15–20 %、リザーブ自動加算）。","howManual":"正味直接入力 · ±2 {g}","howOwn":"計量（実測風袋）· ±2 {g}","howCatalog":"計量（カタログ風袋）· ±{d} {g}","howAms":"AMS % 推定 · ±{d} {g}","howDepth":"巻き深さ推定 · ±{d} {g}","jobCount":"{n} {jobs} · 計 {g} {u}","multiColor":"マルチカラー · {n} {colors} · 全色揃って一括造形のみ可","fromFile":"ファイル読込","kpiUsed":"造形予定","kpiJobs":"割り当てジョブ","kpiLeft":"造形後の端材残量","of":"/ {x} 中","whatif":"ヒント：カタログ風袋の代わりに空スプールを実測するとリザーブが ±2 g に減り、最大 {g} g 多く造形できます。","binMeta":"正味 {net} · リザーブ {res}（経路 {path} + 風袋誤差 {delta} + 最小 {min}）· 有効 {cap}","chainChip":"AMS 連結 · {n} {spools}","legendJobs":"造形ジョブ","legendFree":"有効残り","legendRsv":"安全リザーブ","leftAfter":"造形後：残り {left} + 安全リザーブ {res}","binEmpty":"割り当て可能なジョブがありません","unasTitle":"未割り当てジョブ","whyNoMatch":"{grp} に一致するスプールなし","whyTooBig":"{need} 必要（一致スプールの最大有効残量 {max}）","whyNoRoom":"最適プラン内で残り容量不足","whyLinked":"マルチカラーの各色に対応する空きスプールが必要","chkTitle":"AMS 自動リフィル前の確認チェック：","chk1":"最終巻きの固定テープをハブから外しておく；","chk2":"折れ曲がったフィラメント先端をカットして真っ直ぐにする；","chk3":"両スロットが同じ材質・色・プリセットに設定されているか確認する。","copyPlan":"プランをコピー","shareLink":"共有リンクをコピー","copied":"プリント計画をクリップボードにコピーしました","linkCopied":"リンクをコピーしました（データは URL の # 以降に保持されサーバーへは送信されません）。","engine":"厳密 DP：{n} {jobs} × {k} {spools} · 遷移 {tr} 回 · {ms} ms · 通信 0 件","engineHybrid":"上位 {n} 個の大型ジョブを厳密 DP で最適化し、残り {r} 個を空き容量へ貪欲配置しました。","emptyTitle":"データが空です — 手元のスプールから始めましょう","emptyStep1":"スプールを追加して正味重量を入力するか、「風袋計算」を開きます。","emptyStep2":".gcode / .gcode.3mf をドロップするか、1行テキストでジョブを追加します。","emptyStep3":"最適なプリント計画がリアルタイムに更新されます。","toastCleared":"すべてクリアしました","toastImported":"{n} 件のジョブを追加しました","toastPreset":"サンプルを読み込みました","toastDeleted":"削除しました","impOk":"{file}：{n} {jobs}","errType":"未対応のファイル形式です","errNoUsage":"コメント内にフィラメント使用量が見つかりません","errZip":"ファイルが破損しているか有効な 3MF ではありません","errZipMethod":"3MF 内に未対応の圧縮方式が含まれています","err3mfUnsliced":"スライス前の 3MF です — スライス後に保存するか .gcode.3mf を書き出してください","errBg":"有効な Prusa バイナリ G-code ではありません","errHeatshrink":"メタデータが Heatshrink 圧縮されています — PrusaSlicer でプレーンメタデータを有効にするかテキスト G-code を書き出してください","errNoDS":"お使いのブラウザは 3MF 解凍に未対応です。ブラウザを更新してください","quickNone":"数値が見つかりません：「ブラケット 24」のように入力してください","planHead":"SpoolFit 3D — プリント計画 ({date})","planTotal":"合計：{req} 中 {used} 使用（{n} / {m} ジョブ完了）。","net":"正味","reserve":"リザーブ","pill":"{used} / {req} ↓","matOpt":"{m} — {r} g/cm³","w_jobs_one":"ジョブ","w_jobs_other":"ジョブ","w_spools_one":"本","w_spools_other":"本","w_colors_one":"色","w_colors_other":"色","needSpools":"スプールを1本以上追加すると、すぐにプリント計画が表示されます。","errLarge":"ファイルサイズまたは展開上限を超えています（ZIP ボム保護）","errUnsafe":"安全でないアーカイブパスまたは外部 XML エンティティを拒否しました","errCorrupt":"3MF の CRC-32 チェックサム不一致（破損ファイル）","doneHint":"造形が終わったパーツをクリックすると進捗をチェックできます","doneCount":"造形完了：{d} / {n}","microClip":"ゼロウェイスト提案：リザーブ外の余り {g} でフィラメントクリップ (~3 g) が刷れます。","microPtfe":"ゼロウェイスト提案：リザーブ外の余り {g} で PTFE チューブクリップやノズルキャップ (~6 g) が刷れます。","microUsb":"ゼロウェイスト提案：リザーブ外の余り {g} で microSD/USB ホルダーやケーブルコーム (~11 g) が刷れます。"}}</script>
+<script>(() => {
+'use strict';
+/* SpoolFit v2.0 — Colibri Labs. 100% client-side: no fetch, no XHR, no WebSocket (CSP connect-src 'none'). */
+
+const I18N = JSON.parse(document.getElementById('i18n').textContent);
+const LANGS = ['en', 'ru', 'de', 'es', 'zh', 'ja', 'ko'];
+const BUILT = document.documentElement.hasAttribute('data-built');
+let lang = ((BUILT ? null : new URLSearchParams(location.search).get('lang')) || document.documentElement.getAttribute('lang') || 'ru').split('-')[0];
+if (!LANGS.includes(lang) || !I18N[lang]) lang = Object.keys(I18N)[0];
+
+const t = (k, p) => {
+  let s = (I18N[lang] && I18N[lang][k]) ?? (I18N.en && I18N.en[k]) ?? k;
+  if (p) s = s.replace(/\{(\w+)\}/g, (_, n) => (p[n] ?? ''));
+  return s;
+};
+let PR = new Intl.PluralRules(lang);
+const pl = (n, w) => { const c = PR.select(n); return (I18N[lang] && (I18N[lang][`w_${w}_${c}`] || I18N[lang][`w_${w}_other`])) || w; };
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => { const x = parseFloat(String(v ?? '').replace(',', '.')); return Number.isFinite(x) ? x : NaN; };
+let NF = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
+const f1 = x => NF.format(Math.round(x * 10) / 10);
+const fg = x => `${f1(x)}\u00A0${t('g')}`;
+
+/* ---------- reference data (see analytical memo for sources) ---------- */
+const MATS = { PLA: 1.24, PETG: 1.27, ABS: 1.05, ASA: 1.07, TPU: 1.21, PA: 1.12, PC: 1.20, 'PLA-CF': 1.25, 'PETG-CF': 1.27, PVA: 1.23, HIPS: 1.05, PP: 0.90 };
+const TARE = {
+  bambu_core: [250, 'p'], bambu_ht: [253, 'p'], bambu_nocore: [212, 'p'], bambu_card: [196, 'c'],
+  prusa_old: [193, 'p'], prusa_nfc: [278, 'p'], prusa2_old: [219, 'p'], prusa2_nfc: [370, 'p'],
+  sunlu_gen3_core: [215, 'p'], sunlu: [189, 'p'], sunlu_old: [220, 'p'], sunlu_light: [139, 'p'],
+  esun_card: [160, 'c'], esun_plastic: [250, 'p'], poly_card: [140, 'c'], poly_750: [125, 'c'],
+  elegoo: [154, 'c'], overture: [155, 'c'], anycubic: [127, 'p'], jayo: [120, 'c'],
+  creality_card: [120, 'c'], creality_plastic: [225, 'p'], hatchbox: [251, 'p'], fuel3d: [155, 'p']
+};
+const PATHS = { dd: 0.1, bowden: 0.6, lite: 1.0, ams: 2.0 };
+const D_OWN = 2, D_MANUAL = 2, D_CAT_P = 10, D_CAT_C = 12, AMS_PCT = 0.10, DEPTH_PCT = 0.15, DEPTH_MIN = 10, PACK = 0.85;
+const MAX_SPOOLS = 8, MAX_EXACT = 12;
+const PAL = ['#f5c76b', '#6ee7b7', '#7dd3fc', '#fca5a5', '#c4b5fd', '#fdba74', '#86efac', '#f9a8d4', '#bef264', '#93c5fd', '#fcd34d', '#5eead4'];
+const CNAMES = [['white', '#f5f5f5'], ['black', '#161616'], ['grey', '#8a8f94'], ['silver', '#c0c4c8'], ['red', '#d32f2f'], ['orange', '#f57c00'], ['yellow', '#fbc02d'], ['green', '#2e7d32'], ['blue', '#1e63c4'], ['purple', '#7b3fb0'], ['pink', '#f06292'], ['brown', '#795548'], ['beige', '#d9c7a3'], ['cyan', '#26c6da']];
+const gpm = (rho, dia) => Math.PI * (dia / 2) ** 2 * rho; // grams per metre
+
+const hexRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function colorName(hex) {
+  if (!hex) return t('anyColor');
+  const [r, g, b] = hexRGB(hex); let best = 'grey', bd = Infinity;
+  for (const [n, h] of CNAMES) { const [R, G, B] = hexRGB(h); const d = 2 * (r - R) ** 2 + 4 * (g - G) ** 2 + 3 * (b - B) ** 2; if (d < bd) { bd = d; best = n; } }
+  return t('c_' + best);
+}
+const normHex = c => { const m = String(c || '').match(/#?([0-9a-f]{6})/i); return m ? '#' + m[1].toUpperCase() : ''; };
+function normMat(s) {
+  if (!s) return '';
+  s = String(s).trim().toUpperCase().replace(/\s+/g, ' ');
+  if (MATS[s] != null) return s;
+  const first = s.split(/[\s_]/)[0];
+  if (MATS[first] != null) return first;
+  if (s.startsWith('PLA')) return s.includes('CF') ? 'PLA-CF' : 'PLA';
+  if (s.startsWith('PETG') || s.startsWith('PET-')) return s.includes('CF') ? 'PETG-CF' : 'PETG';
+  if (s.startsWith('PA')) return 'PA';
+  if (s.startsWith('TPU')) return 'TPU';
+  return s.slice(0, 12);
+}
+
+/* ---------- groups: "MAT|#HEX", '' = any ---------- */
+const gKey = (mat, hex) => (mat || hex) ? `${mat || ''}|${hex || ''}` : '';
+const gParse = k => { if (!k) return { mat: '', hex: '' }; const [mat, hex] = k.split('|'); return { mat: mat || '', hex: hex || '' }; };
+const gLabel = k => { if (!k) return t('anyFil'); const { mat, hex } = gParse(k); return `${mat || t('anyMat')} · ${hex ? colorName(hex) : t('anyColor')}`; };
+function compat(a, b) {
+  if (!a || !b) return true;
+  const A = gParse(a), B = gParse(b);
+  if (A.mat && B.mat && A.mat !== B.mat) return false;
+  if (A.hex && B.hex && A.hex !== B.hex) return false;
+  return true;
+}
+
+/* ---------- state ---------- */
+const nid = () => Math.random().toString(36).slice(2, 9);
+const DEF = { path: 'dd', pathLen: 0.1, mat: 'PLA', dia: 1.75, min: 1, goal: 'grams', chain: false };
+const mkSpool = (o = {}) => ({ id: nid(), name: '', group: '', src: 'manual', net: '', gross: '', tare: 'bambu_core', own: '', ams: '', nominal: 1000, depth: '', flange: 200, core: 85, width: 62, open: false, ...o });
+const mkJob = (o = {}) => ({ id: nid(), name: '', g: '', m: null, rho: null, dia: null, group: '', on: true, done: false, link: null, linkName: '', thumb: null, file: '', ...o });
+let state = { spools: [], jobs: [], settings: { ...DEF }, demo: false };
+const hist = [];
+const snapshot = () => { hist.push(JSON.stringify(state)); if (hist.length > 40) hist.shift(); };
+
+/* ---------- derived values ---------- */
+function spoolInfo(s, optimistic) {
+  const S = state.settings;
+  const { mat } = gParse(s.group);
+  const rho = MATS[mat] || MATS[S.mat] || 1.24;
+  let net = NaN, delta = D_MANUAL, how = 'manual';
+  if (s.src === 'scale') {
+    const own = s.tare === 'own';
+    const tare = own ? num(s.own) : (TARE[s.tare] || [NaN])[0];
+    net = num(s.gross) - tare;
+    delta = own ? D_OWN : ((TARE[s.tare] || [])[1] === 'c' ? D_CAT_C : D_CAT_P);
+    how = own ? 'own' : 'catalog';
+  } else if (s.src === 'ams') {
+    net = num(s.nominal) * num(s.ams) / 100; delta = AMS_PCT * num(s.nominal); how = 'ams';
+  } else if (s.src === 'depth') {
+    const D = num(s.flange) - 2 * num(s.depth), c = num(s.core);
+    net = D > c ? Math.PI / 4 * (D * D - c * c) * num(s.width) * PACK * rho / 1000 : 0;
+    delta = Math.max(DEPTH_MIN, DEPTH_PCT * net); how = 'depth';
+  } else net = num(s.net);
+  if (optimistic && how !== 'manual' && how !== 'own') delta = D_OWN;
+  net = Number.isFinite(net) ? Math.max(0, net) : NaN;
+  const path = (num(S.pathLen) || 0) * gpm(rho, num(S.dia) || 1.75);
+  const min = num(S.min) || 0;
+  const reserve = path + delta + min;
+  return { net, delta, path, min, reserve, cap: Number.isFinite(net) ? Math.max(0, net - reserve) : 0, rho, how, valid: Number.isFinite(net) && net > 0 };
+}
+function jobGrams(j) {
+  if (j.m != null && j.m !== '') {
+    const { mat } = gParse(j.group);
+    const rho = num(j.rho) || MATS[mat] || MATS[state.settings.mat] || 1.24;
+    return num(j.m) * gpm(rho, num(j.dia) || num(state.settings.dia) || 1.75);
+  }
+  return num(j.g);
+}
+const jobName = j => j.name || `${t('part')} ${state.jobs.indexOf(j) + 1}`;
+const jobColor = j => gParse(j.group).hex || PAL[Math.max(0, state.jobs.indexOf(j)) % PAL.length];
+const spoolName = s => s.name || t('spoolN', { n: state.spools.indexOf(s) + 1 });
+
+/* ---------- solver: exact subset DP over job masks ---------- */
+function dpSolve(items, bins, goal) {
+  const n = items.length, K = bins.length, N = 1 << n, full = N - 1;
+  const W = items.map(x => Math.max(1, Math.ceil(x.g * 10 - 1e-6))); // conservative decigrams: jobs round UP
+  const caps = bins.map(b => Math.max(0, Math.floor(b.cap * 10 + 1e-6))); // usable capacity rounds DOWN
+  const w = new Int32Array(N), pc = new Uint8Array(N);
+  for (let m = 1; m < N; m++) { const lb = m & -m, i = 31 - Math.clz32(lb); w[m] = w[m ^ lb] + W[i]; pc[m] = pc[m ^ lb] + 1; }
+  const comp = bins.map(b => items.reduce((m, x, i) => compat(b.group, x.j.group) ? m | (1 << i) : m, 0));
+  const pairs = [], linkM = new Map();
+  items.forEach((x, i) => {
+    if (!x.j.link) return;
+    linkM.set(x.j.link, (linkM.get(x.j.link) || 0) | (1 << i));
+    for (let k = 0; k < i; k++) if (items[k].j.link === x.j.link && items[k].j.group !== x.j.group) pairs.push((1 << i) | (1 << k));
+  });
+  const links = [...linkM.values()];
+  let valid = null;
+  if (pairs.length) { valid = new Uint8Array(N); for (let s = 0; s < N; s++) { let ok = 1; for (const p of pairs) if ((s & p) === p) { ok = 0; break; } valid[s] = ok; } }
+  let cur = new Float64Array(N).fill(-Infinity); cur[0] = 0;
+  const choice = []; let tr = 0;
+  for (let k = 0; k < K; k++) {
+    const nxt = new Float64Array(N).fill(-Infinity), ch = new Int32Array(N).fill(-1);
+    const cap = caps[k], cm = comp[k];
+    for (let m = 0; m < N; m++) {
+      const base = cur[m]; if (base === -Infinity) continue;
+      const avail = (~m) & full & cm;
+      for (let s = avail; ; s = (s - 1) & avail) {
+        tr++;
+        if (w[s] <= cap && (!valid || valid[s])) {
+          const left = cap - w[s], v = base + left * left, idx = m | s;   // secondary: consolidate leftovers
+          if (v > nxt[idx]) { nxt[idx] = v; ch[idx] = s; }
+        }
+        if (s === 0) break;
+      }
+    }
+    cur = nxt; choice.push(ch);
+  }
+  let best = 0, bk = -1, bs = -Infinity;
+  for (let m = 0; m < N; m++) {
+    if (cur[m] === -Infinity) continue;
+    let ok = true; for (const L of links) { const x = m & L; if (x && x !== L) { ok = false; break; } }
+    if (!ok) continue;
+    const key = goal === 'count' ? pc[m] * 4194304 + w[m] : w[m] * 16 + pc[m];
+    if (key > bk || (key === bk && cur[m] > bs)) { best = m; bk = key; bs = cur[m]; }
+  }
+  const assign = Array.from({ length: K }, () => []);
+  let m = best;
+  for (let k = K - 1; k >= 0; k--) { const s = choice[k][m]; for (let i = 0; i < n; i++) if (s & (1 << i)) assign[k].push(i); m ^= s; }
+  return { assign, tr };
+}
+
+function buildPlan(optimistic) {
+  const t0 = performance.now();
+  const S = state.settings;
+  const sp = state.spools.map(s => ({ s, info: spoolInfo(s, optimistic) })).filter(x => x.info.valid);
+  const single = x => ({ members: [x], group: x.s.group, net: x.info.net, reserve: x.info.reserve, path: x.info.path, delta: x.info.delta, min: x.info.min, cap: x.info.cap, chain: false });
+  let bins = [];
+  if (S.chain) {
+    const done = new Set();
+    for (const x of sp) {
+      if (done.has(x)) continue;
+      const grp = x.s.group ? sp.filter(y => y.s.group === x.s.group) : [x];
+      grp.forEach(y => done.add(y));
+      if (grp.length < 2) { bins.push(single(x)); continue; }
+      const net = grp.reduce((a, y) => a + y.info.net, 0), path = grp.reduce((a, y) => a + y.info.path, 0);
+      const delta = grp.reduce((a, y) => a + y.info.delta, 0), min = x.info.min, reserve = path + delta + min;
+      bins.push({ members: grp, group: x.s.group, net, reserve, path, delta, min, cap: Math.max(0, net - reserve), chain: true });
+    }
+  } else bins = sp.map(single);
+  bins.forEach(b => { b.items = []; b.used = 0; });
+
+  const jobs = state.jobs.filter(j => j.on).map(j => ({ j, g: jobGrams(j) })).filter(x => Number.isFinite(x.g) && x.g > 0);
+  const um = new Map();
+  for (const x of jobs) { const k = x.j.link || x.j.id; if (!um.has(k)) um.set(k, []); um.get(k).push(x); }
+  const units = [...um.values()].map(items => ({ items, g: items.reduce((a, b) => a + b.g, 0) }));
+  units.sort((a, b) => S.goal === 'count' ? a.g - b.g : b.g - a.g);
+  const exact = [], rest = []; let cnt = 0;
+  for (const u of units) { if (cnt + u.items.length <= MAX_EXACT) { exact.push(u); cnt += u.items.length; } else rest.push(u); }
+  const items = exact.flatMap(u => u.items);
+  let tr = 0;
+  if (bins.length && items.length) {
+    const r = dpSolve(items, bins, S.goal); tr = r.tr;
+    r.assign.forEach((idx, k) => idx.forEach(i => { bins[k].items.push(items[i]); bins[k].used += items[i].g; }));
+  }
+  const placed = new Set(bins.flatMap(b => b.items));
+  let unassigned = items.filter(x => !placed.has(x));
+  // hybrid: greedy best-fit for units beyond the exact limit
+  for (const u of rest.sort((a, b) => b.g - a.g)) {
+    const tent = []; let ok = true;
+    for (const x of [...u.items].sort((a, b) => b.g - a.g)) {
+      let bi = -1, bl = Infinity;
+      bins.forEach((b, k) => {
+        if (!compat(b.group, x.j.group)) return;
+        if (tent.some(p => p.k === k && p.x.j.group !== x.j.group)) return;
+        const left = b.cap - b.used - tent.filter(p => p.k === k).reduce((a, p) => a + p.x.g, 0);
+        if (Math.floor(left * 10 + 1e-6) >= Math.ceil(x.g * 10 - 1e-6) && left < bl) { bl = left; bi = k; }
+      });
+      if (bi < 0) { ok = false; break; }
+      tent.push({ k: bi, x });
+    }
+    if (ok) tent.forEach(p => { bins[p.k].items.push(p.x); bins[p.k].used += p.x.g; });
+    else unassigned.push(...u.items);
+  }
+  bins.forEach(b => { b.left = Math.max(0, b.cap - b.used); });
+  const why = x => {
+    const ok = bins.filter(b => compat(b.group, x.j.group));
+    if (!ok.length) return t('whyNoMatch', { grp: gLabel(x.j.group) });
+    const max = Math.max(...ok.map(b => b.cap));
+    if (x.g > max + 1e-9) return t('whyTooBig', { need: fg(x.g), max: fg(max) });
+    if (x.j.link) return t('whyLinked');
+    return t('whyNoRoom');
+  };
+  const used = bins.reduce((a, b) => a + b.used, 0), req = jobs.reduce((a, x) => a + x.g, 0);
+  return {
+    bins, unassigned: unassigned.map(x => ({ x, why: why(x) })), used, req,
+    nPlaced: jobs.length - unassigned.length, nTotal: jobs.length,
+    left: bins.reduce((a, b) => a + b.left, 0), tr, exactN: items.length, restN: rest.reduce((a, u) => a + u.items.length, 0),
+    ms: performance.now() - t0, chain: bins.some(b => b.chain)
+  };
+}
+
+/* ---------- parsing: quick line ---------- */
+function parseQuick(str) {
+  const out = [];
+  for (let seg of str.split(/[;\n]+/)) {
+    seg = seg.trim(); if (!seg) continue;
+    if (/^[\d.,\s]+$/.test(seg)) {
+      seg.split(/\s+|,\s+/).filter(Boolean).forEach(tok => { const v = num(tok); if (v > 0) out.push({ g: v }); });
+      continue;
+    }
+    let qty = 1;
+    let m = seg.match(/\s[×xX*]\s?(\d{1,2})\s*$/);
+    if (m && /\d/.test(seg.slice(0, m.index))) { qty = Math.min(24, +m[1]); seg = seg.slice(0, m.index).trim(); }
+    m = seg.match(/(\d+(?:[.,]\d+)?)\s*(kg|кг|g|г|гр|m|м|mm|мм)?\.?\s*$/i);
+    if (!m) continue;
+    const v = num(m[1]), u = (m[2] || 'g').toLowerCase();
+    const name = seg.slice(0, m.index).replace(/[\s:—–\-=,]+$/, '').trim();
+    const job = { name };
+    if (u === 'm' || u === 'м') job.m = v; else if (u === 'mm' || u === 'мм') job.m = v / 1000; else if (u === 'kg' || u === 'кг') job.g = v * 1000; else job.g = v;
+    for (let i = 0; i < qty; i++) out.push({ ...job, name: qty > 1 ? `${name || t('part')} (${i + 1}/${qty})` : name });
+  }
+  return out;
+}
+
+/* ---------- parsing: slicer files (all local, hardened) ---------- */
+const MAX_FILE_BYTES = 256 * 1024 * 1024, MAX_XML_BYTES = 2 * 1024 * 1024, MAX_THUMB_BYTES = 800 * 1024;
+const cleanLabel = s => Array.from(String(s || '').replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, 80).join('');
+const baseName = n => cleanLabel(n.replace(/\.(gcode\.3mf|3mf|bgcode|gcode|gco|g)$/i, '')) || '3D';
+function crc32(bytes) {
+  let c = -1;
+  for (let i = 0; i < bytes.length; i++) {
+    c ^= bytes[i];
+    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ ((c & 1) ? 0xedb88320 : 0);
+  }
+  return (c ^ -1) >>> 0;
+}
+async function inflate(blobOrBytes, fmt, maxOut = MAX_XML_BYTES) {
+  if (typeof DecompressionStream === 'undefined') throw new Error(t('errNoDS'));
+  let ds;
+  try { ds = new DecompressionStream(fmt); } catch (_) { throw new Error(t('errNoDS')); }
+  const blob = blobOrBytes instanceof Blob ? blobOrBytes : new Blob([blobOrBytes]);
+  const reader = blob.stream().pipeThrough(ds).getReader();
+  const chunks = []; let total = 0;
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxOut) { await reader.cancel().catch(() => {}); throw new Error(t('errLarge')); }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total); let off = 0;
+  for (const ch of chunks) { out.set(ch, off); off += ch.byteLength; }
+  return out;
+}
+
+function fromGcodeText(txt, name, file) {
+  const grab = re => { const m = txt.match(re); return m ? m[1].trim() : null; };
+  const nums = s => s ? s.split(/[,;]/).map(x => parseFloat(x)).filter(Number.isFinite) : [];
+  const strs = s => s ? s.split(/[;,]/).map(x => x.trim().replace(/^"|"$/g, '')) : [];
+  const perG = nums(grab(/^;\s*filament used \[g\]\s*=\s*([^\r\n]+)/m));
+  const totalG = parseFloat(grab(/^;\s*total filament weight \[g\]\s*:\s*([\d.]+)/m)) || parseFloat(grab(/^;\s*total filament used \[g\]\s*=\s*([\d.]+)/m)) || NaN;
+  const s3d = parseFloat(grab(/^;\s*Plastic weight:\s*([\d.]+)\s*g/mi));
+  const rhoL = nums(grab(/^;\s*filament_density\s*[:=]\s*([^\r\n]+)/m));
+  const diaL = nums(grab(/^;\s*filament_diameter\s*[:=]\s*([^\r\n]+)/m));
+  const types = strs(grab(/^;\s*filament_type\s*=\s*([^\r\n]+)/m));
+  const colors = strs(grab(/^;\s*(?:filament_colour|filament_color|extruder_colour)\s*=\s*([^\r\n]+)/m));
+  const perMm = nums(grab(/^;\s*filament used \[mm\]\s*=\s*([^\r\n]+)/m));
+  const cura = grab(/^;\s*Filament used:\s*([^\r\n]+)/mi);
+  const curaM = cura ? cura.split(',').map(s => { const v = parseFloat(s); return /mm\s*$/i.test(s) ? v / 1000 : v; }).filter(Number.isFinite) : [];
+  const grp = i => gKey(normMat(types[i]), normHex(colors[i]));
+  const used = perG.map((g, i) => [g, i]).filter(([g]) => g > 0);
+  if (used.length > 1) {
+    const link = nid();
+    return used.map(([g, i]) => ({ name: `${name} · ${normMat(types[i]) || 'T' + i} ${colors[i] ? colorName(normHex(colors[i])) : ''}`.trim(), g, group: grp(i), link, linkName: name, file }));
+  }
+  const i0 = used.length ? used[0][1] : 0;
+  const g = Number.isFinite(totalG) ? totalG : used.length ? used[0][0] : s3d;
+  if (g > 0) return [{ name, g: Math.round(g * 100) / 100, group: grp(i0), file }];
+  const mm = perMm.filter(x => x > 0), meters = mm.length ? mm.reduce((a, b) => a + b, 0) / 1000 : curaM.reduce((a, b) => a + b, 0);
+  const lenMm = parseFloat(grab(/^;\s*total filament length \[mm\]\s*:\s*([\d.]+)/m));
+  const m = meters > 0 ? meters : (lenMm > 0 ? lenMm / 1000 : 0);
+  if (m > 0) return [{ name, m: Math.round(m * 1000) / 1000, rho: rhoL[i0] || null, dia: diaL[i0] || null, group: grp(i0), file }];
+  throw new Error(t('errNoUsage'));
+}
+
+async function parseGcode(f) {
+  const CH = 512 * 1024;
+  let txt;
+  if (f.size <= 2 * CH) {
+    txt = await f.text();
+  } else {
+    const head = await f.slice(0, CH).text();
+    const tail = await f.slice(f.size - CH).text();
+    const hi = head.lastIndexOf('\n'), ti = tail.indexOf('\n');
+    txt = (hi >= 0 ? head.slice(0, hi + 1) : head) + '\n' + (ti >= 0 ? tail.slice(ti + 1) : tail);
+  }
+  if (txt.startsWith('GCDE')) return parseBgcode(f);
+  return fromGcodeText(txt, baseName(f.name), cleanLabel(f.name));
+}
+
+async function parseBgcode(f) {
+  const buf = new Uint8Array(await f.slice(0, Math.min(f.size, 8 * 1024 * 1024)).arrayBuffer());
+  const dv = new DataView(buf.buffer);
+  if (buf.length < 10 || String.fromCharCode(buf[0], buf[1], buf[2], buf[3]) !== 'GCDE') throw new Error(t('errBg'));
+  const ck = dv.getUint16(8, true); let p = 10; const kv = {}; let hs = false;
+  while (p + 8 <= buf.length) {
+    const type = dv.getUint16(p, true), comp = dv.getUint16(p + 2, true), usize = dv.getUint32(p + 4, true);
+    let hdr = 8, csize = usize;
+    if (comp) { csize = dv.getUint32(p + 8, true); hdr = 12; }
+    const ds = p + hdr + (type === 5 ? 6 : 2), de = ds + csize;
+    if (type === 1 || de > buf.length) break;
+    if (type === 0 || type === 3 || type === 4) {
+      let bytes = buf.subarray(ds, de);
+      if (comp === 1) bytes = await inflate(bytes, 'deflate');
+      if (comp > 1) hs = true;
+      else new TextDecoder().decode(bytes).split(/\r?\n/).forEach(l => { const i = l.indexOf('='); if (i > 0) kv[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
+    }
+    p = de + (ck === 1 ? 4 : 0);
+  }
+  const txt = Object.entries(kv).map(([k, v]) => `; ${k} = ${v}`).join('\n');
+  try { return fromGcodeText(txt, baseName(f.name), f.name); }
+  catch (e) { throw new Error(hs ? t('errHeatshrink') : e.message); }
+}
+
+async function zipIndex(f) {
+  const size = f.size, tl = Math.min(size, 65536 + 22 + 20);
+  const tb = new Uint8Array(await f.slice(size - tl).arrayBuffer()), tv = new DataView(tb.buffer);
+  let e = -1;
+  for (let i = tb.length - 22; i >= 0; i--) if (tv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error(t('errZip'));
+  let cdSize = tv.getUint32(e + 12, true), cdOff = tv.getUint32(e + 16, true);
+  if (cdOff === 0xFFFFFFFF || cdSize === 0xFFFFFFFF) {
+    const L = e - 20;
+    if (L >= 0 && tv.getUint32(L, true) === 0x07064b50) {
+      const z = Number(tv.getBigUint64(L + 8, true));
+      const zv = new DataView(await f.slice(z, z + 56).arrayBuffer());
+      if (zv.getUint32(0, true) === 0x06064b50) { cdSize = Number(zv.getBigUint64(40, true)); cdOff = Number(zv.getBigUint64(48, true)); }
+    }
+  }
+  if (cdSize > MAX_XML_BYTES) throw new Error(t('errLarge'));
+  const cd = new Uint8Array(await f.slice(cdOff, cdOff + cdSize).arrayBuffer()), cv = new DataView(cd.buffer);
+  const map = new Map(), dec = new TextDecoder(); let p = 0, entries = 0;
+  while (p + 46 <= cd.length && cv.getUint32(p, true) === 0x02014b50) {
+    if (++entries > 4096) throw new Error(t('errLarge'));
+    const flags = cv.getUint16(p + 8, true), method = cv.getUint16(p + 10, true), crc = cv.getUint32(p + 16, true);
+    let csize = cv.getUint32(p + 20, true), usize = cv.getUint32(p + 24, true), off = cv.getUint32(p + 42, true);
+    const nl = cv.getUint16(p + 28, true), xl = cv.getUint16(p + 30, true), cl = cv.getUint16(p + 32, true);
+    const name = dec.decode(cd.subarray(p + 46, p + 46 + nl));
+    if (name.includes('\0') || /(^[\\/]|^[a-z]:|(?:^|[\\/])\.\.(?:[\\/]|$))/i.test(name)) throw new Error(t('errUnsafe'));
+    for (let q = p + 46 + nl, qe = q + xl; q + 4 <= qe;) {
+      const id = cv.getUint16(q, true), sz = cv.getUint16(q + 2, true);
+      if (id === 1) {
+        let r = q + 4;
+        if (usize === 0xFFFFFFFF) { usize = Number(cv.getBigUint64(r, true)); r += 8; }
+        if (csize === 0xFFFFFFFF) { csize = Number(cv.getBigUint64(r, true)); r += 8; }
+        if (off === 0xFFFFFFFF) off = Number(cv.getBigUint64(r, true));
+      }
+      q += 4 + sz;
+    }
+    map.set(name.toLowerCase(), { name, flags, method, crc, csize, usize, off });
+    p += 46 + nl + xl + cl;
+  }
+  return map;
+}
+async function zipRead(f, e, maxOut = MAX_XML_BYTES) {
+  if (e.usize > maxOut || e.csize > maxOut * 2) throw new Error(t('errLarge'));
+  const lh = new DataView(await f.slice(e.off, e.off + 30).arrayBuffer());
+  if (lh.getUint32(0, true) !== 0x04034b50) throw new Error(t('errZip'));
+  const start = e.off + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+  const blob = f.slice(start, start + e.csize);
+  let out;
+  if (e.method === 0) out = new Uint8Array(await blob.arrayBuffer());
+  else if (e.method === 8) out = await inflate(blob, 'deflate-raw', maxOut);
+  else throw new Error(t('errZipMethod'));
+  if (out.byteLength !== e.usize || (!(e.flags & 8) && e.crc && crc32(out) !== e.crc)) throw new Error(t('errCorrupt'));
+  return out;
+}
+
+async function parse3mf(f) {
+  const idx = await zipIndex(f);
+  const xml = async n => {
+    const e = idx.get(n.toLowerCase()); if (!e) return null;
+    const raw = new TextDecoder('utf-8', { fatal: false }).decode(await zipRead(f, e, MAX_XML_BYTES));
+    if (/<!\s*(?:doctype|entity)/i.test(raw)) throw new Error(t('errUnsafe'));
+    return new DOMParser().parseFromString(raw, 'application/xml');
+  };
+  const base = baseName(f.name);
+  const si = await xml('Metadata/slice_info.config');
+  const plates = [];
+  if (si) for (const pl of si.querySelectorAll('plate')) {
+    const md = k => { const el = [...pl.children].find(c => c.tagName === 'metadata' && c.getAttribute('key') === k); return el ? el.getAttribute('value') : null; };
+    const fil = [...pl.children].filter(c => c.tagName === 'filament').map(x => ({ type: x.getAttribute('type') || '', color: x.getAttribute('color') || '', g: parseFloat(x.getAttribute('used_g')) || 0, m: parseFloat(x.getAttribute('used_m')) || 0 })).filter(x => x.g > 0);
+    const objs = [...pl.children].filter(c => c.tagName === 'object' && c.getAttribute('skipped') !== 'true').map(o => o.getAttribute('name')).filter(Boolean);
+    plates.push({ index: parseInt(md('index'), 10) || plates.length + 1, fil, weight: parseFloat(md('weight')) || 0, objs });
+  }
+  if (!plates.some(p => p.fil.length || p.weight > 0)) throw new Error(t('err3mfUnsliced'));
+  const names = {};
+  const ms = await xml('Metadata/model_settings.config');
+  if (ms) for (const pl of ms.querySelectorAll('plate')) {
+    const get = k => { const el = [...pl.children].find(c => c.tagName === 'metadata' && c.getAttribute('key') === k); return el ? el.getAttribute('value') : ''; };
+    if (get('plater_id') && get('plater_name')) names[get('plater_id')] = get('plater_name');
+  }
+  const out = [];
+  for (const p of plates) {
+    if (!p.fil.length && p.weight > 0) p.fil = [{ type: '', color: '', g: p.weight }];
+    if (!p.fil.length) continue;
+    let thumb = null;
+    for (const n of [`Metadata/plate_${p.index}_small.png`, `Metadata/plate_${p.index}.png`]) {
+      const e = idx.get(n.toLowerCase());
+      if (e && e.usize < MAX_THUMB_BYTES) { try { thumb = URL.createObjectURL(new Blob([await zipRead(f, e, MAX_THUMB_BYTES)], { type: 'image/png' })); } catch (_) { /* thumbnail is optional */ } break; }
+    }
+    const nm = names[p.index] || (p.objs.length ? p.objs[0] + (p.objs.length > 1 ? ` +${p.objs.length - 1}` : '') : '');
+    const label = nm || `${base} · ${t('plate')} ${p.index}`;
+    if (p.fil.length === 1) out.push({ name: label, g: p.fil[0].g, group: gKey(normMat(p.fil[0].type), normHex(p.fil[0].color)), thumb, file: f.name });
+    else {
+      const link = nid();
+      p.fil.forEach(x => out.push({ name: `${label} · ${normMat(x.type)} ${colorName(normHex(x.color))}`, g: x.g, group: gKey(normMat(x.type), normHex(x.color)), link, linkName: label, thumb, file: f.name }));
+    }
+  }
+  return out;
+}
+
+async function parseFile(f) {
+  if (!f.size) throw new Error(t('errNoUsage'));
+  if (f.size > MAX_FILE_BYTES) throw new Error(t('errLarge'));
+  const n = f.name.toLowerCase();
+  if (n.endsWith('.3mf')) return parse3mf(f);
+  if (n.endsWith('.bgcode')) return parseBgcode(f);
+  if (/\.(gcode|gco|g)$/.test(n)) return parseGcode(f);
+  throw new Error(t('errType'));
+}
+
+/* ---------- presets (examples live separately from user data) ---------- */
+function preset(id) {
+  const S = { ...DEF };
+  if (id === 'a') return {
+    settings: S,
+    spools: [mkSpool({ src: 'scale', gross: 297, tare: 'bambu_core' }), mkSpool({ src: 'scale', gross: 244, tare: 'own', own: 212 }), mkSpool({ net: 23 })],
+    jobs: [['Gridfinity 2×3', 24], [({ ru: 'Кронштейн полки', de: 'Regalhalter', es: 'Escuadra de estante', zh: '搁板支架', ja: '棚ブラケット', ko: '선반 브래킷' }[lang] || 'Shelf bracket'), 21], [lang === 'ru' ? 'Корпус датчика' : lang === 'de' ? 'Sensorgehäuse' : lang === 'es' ? 'Caja del sensor' : 'Sensor housing', 20], [lang === 'ru' ? 'Крышка датчика' : lang === 'de' ? 'Sensordeckel' : lang === 'es' ? 'Tapa del sensor' : 'Sensor lid', 18], [lang === 'ru' ? 'Держатель SD-карт' : lang === 'de' ? 'SD-Kartenhalter' : lang === 'es' ? 'Soporte de tarjetas SD' : 'SD card holder', 11], [lang === 'ru' ? 'Клипса кабеля' : lang === 'de' ? 'Kabelclip' : lang === 'es' ? 'Clip de cable' : 'Cable clip', 9]].map(([name, g]) => mkJob({ name, g }))
+  };
+  const L = (ru, en, de, es, zh, ja, ko) => ({ ru, en, de, es, zh, ja, ko }[lang] || en);
+  if (id === 'b') return {
+    settings: S,
+    spools: [68, 51, 39, 28, 19].map(net => mkSpool({ net })),
+    jobs: [['Gridfinity 2×3', 24], ['Gridfinity 1×2 (1/2)', 12], ['Gridfinity 1×2 (2/2)', 12], [L('Крючок для инструмента', 'Tool hook', 'Werkzeughaken', 'Gancho para herramientas'), 17], [L('Кабель-канал', 'Cable duct', 'Kabelkanal', 'Canaleta'), 31], [L('Подставка для телефона', 'Phone stand', 'Handyständer', 'Soporte de móvil'), 44], [L('Органайзер SD', 'SD organizer', 'SD-Organizer', 'Organizador SD'), 11], [L('Крышка корпуса', 'Case lid', 'Gehäusedeckel', 'Tapa de caja'), 18], [L('Ножка стола', 'Table foot', 'Tischfuß', 'Pata de mesa'), 26], [L('Шайба (1/3)', 'Spacer (1/3)', 'Distanzring (1/3)', 'Separador (1/3)'), 6], [L('Шайба (2/3)', 'Spacer (2/3)', 'Distanzring (2/3)', 'Separador (2/3)'), 6], [L('Шайба (3/3)', 'Spacer (3/3)', 'Distanzring (3/3)', 'Separador (3/3)'), 6]].map(([name, g]) => mkJob({ name, g }))
+  };
+  const W = gKey('PLA', '#F5F5F5'), B = gKey('PLA', '#161616'), G = gKey('PETG', '#8A8F94'), O = gKey('PLA', '#F57C00'), U = gKey('PLA', '#1E63C4');
+  const logo = nid(), logoName = L('Логотип, 2 цвета', 'Logo, 2 colors', 'Logo, 2 Farben', 'Logo, 2 colores', '双色徽标', '2色ロゴ', '2색 로고');
+  return {
+    settings: { ...S, path: 'ams', pathLen: 2.0, chain: true },
+    spools: [
+      mkSpool({ name: 'AMS A1', group: W, src: 'scale', gross: 390, tare: 'bambu_core' }),
+      mkSpool({ name: 'AMS A2', group: W, net: 95 }),
+      mkSpool({ name: 'AMS A3', group: B, src: 'scale', gross: 274, tare: 'own', own: 212 }),
+      mkSpool({ name: 'AMS A4', group: G, src: 'ams', ams: 21, nominal: 1000 }),
+      mkSpool({ name: 'AMS B1', group: O, net: 48 }),
+      mkSpool({ name: 'AMS B2', group: U, src: 'depth', depth: 53 }),
+      mkSpool({ name: 'AMS B3', group: G, net: 35 })
+    ],
+    jobs: [
+      mkJob({ name: L('Корпус контроллера', 'Controller case', 'Controller-Gehäuse', 'Caja del controlador', '控制器外壳', 'コントローラー筐体', '컨트롤러 케이스'), g: 139, group: W }),
+      mkJob({ name: L('Крышка контроллера', 'Controller lid', 'Controller-Deckel', 'Tapa del controlador', '控制器上盖', 'コントローラー蓋', '컨트롤러 커버'), g: 41, group: W }),
+      mkJob({ name: `${logoName} · PLA ${colorName('#F5F5F5')}`, g: 22, group: W, link: logo, linkName: logoName }),
+      mkJob({ name: `${logoName} · PLA ${colorName('#161616')}`, g: 9, group: B, link: logo, linkName: logoName }),
+      mkJob({ name: L('Ручка', 'Handle', 'Griff', 'Asa'), g: 38, group: B }),
+      mkJob({ name: L('Кронштейн PETG', 'PETG bracket', 'PETG-Halter', 'Soporte PETG'), g: 96, group: G }),
+      mkJob({ name: L('Защитный кожух', 'Guard cover', 'Schutzabdeckung', 'Cubierta protectora', '防护罩', '保護カバー', '보호 커버'), g: 120, group: G }),
+      ...[1, 2, 3, 4].map(i => mkJob({ name: `${L('Клипса', 'Clip', 'Clip', 'Clip')} (${i}/4)`, g: 11, group: O })),
+      mkJob({ name: L('Брелок', 'Keychain', 'Schlüsselanhänger', 'Llavero'), g: 14, group: U }),
+      mkJob({ name: L('Подставка', 'Stand', 'Ständer', 'Base', '底座支架', 'スタンド', '스탠드'), g: 52, group: U })
+    ]
+  };
+}
+function loadPreset(id, undoable = true) {
+  if (undoable) snapshot();
+  const p = preset(id);
+  state = { spools: p.spools, jobs: p.jobs, settings: p.settings, demo: true };
+  renderAll(); save();
+  if (undoable) toast(t('toastPreset'), true);
+}
+
+/* ---------- persistence & sharing (local only) ---------- */
+const LS = 'spoolfit.v2';
+const stripped = () => ({ ...state, jobs: state.jobs.map(j => ({ ...j, thumb: null })) });
+function save() { try { localStorage.setItem(LS, JSON.stringify(stripped())); } catch (_) { /* storage may be blocked */ } }
+const b64e = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+function sanitize(s) {
+  const out = { spools: [], jobs: [], settings: { ...DEF, ...(s.settings || {}) }, demo: !!s.demo };
+  (s.spools || []).slice(0, MAX_SPOOLS).forEach(x => out.spools.push(mkSpool({ ...x, id: nid(), open: false })));
+  (s.jobs || []).slice(0, 200).forEach(x => out.jobs.push(mkJob({ ...x, id: nid(), thumb: null })));
+  return out;
+}
+function load() {
+  if (location.hash.startsWith('#p=')) { try { state = sanitize(JSON.parse(b64d(location.hash.slice(3)))); state.demo = false; return; } catch (_) { /* bad link */ } }
+  try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s && (s.spools || s.jobs)) { state = sanitize(s); return; } } catch (_) { /* ignore */ }
+  const p = preset('a'); state = { spools: p.spools, jobs: p.jobs, settings: p.settings, demo: true };
+}
+
+/* ---------- UI helpers ---------- */
+let toastTimer = 0;
+function toast(msg, undoable) {
+  $('#toastMsg').textContent = msg;
+  $('#toastUndo').hidden = !undoable; $('#toast kbd').hidden = !undoable;
+  $('#toast').classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').classList.remove('show'), undoable ? 7000 : 3500);
+}
+function undo() {
+  const s = hist.pop(); if (!s) return false;
+  state = JSON.parse(s); renderAll(); save(); $('#toast').classList.remove('show'); return true;
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (_) {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (__) { /* ignore */ }
+    ta.remove(); return ok;
+  }
+}
+function dropDemo() { if (state.demo) { state.spools = []; state.jobs = []; state.demo = false; } }
+
+function groupOptions(sel) {
+  const keys = new Set();
+  state.jobs.forEach(j => j.group && keys.add(j.group)); state.spools.forEach(s => s.group && keys.add(s.group));
+  const opts = [['', t('anyFil')]];
+  [...keys].filter(k => gParse(k).hex).sort().forEach(k => opts.push([k, gLabel(k)]));
+  Object.keys(MATS).forEach(m => opts.push([gKey(m, ''), `${m} · ${t('anyColor')}`]));
+  if (sel && !opts.some(o => o[0] === sel)) opts.push([sel, gLabel(sel)]);
+  return opts.map(([v, l]) => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(l)}</option>`).join('');
+}
+const swatch = k => { const h = gParse(k).hex; return `<span class="swatch${h ? ' set' : ''}"${h ? ` style="--c:${h}"` : ''} aria-hidden="true"></span>`; };
+function howChip(s, info) {
+  const d = f1(info.delta);
+  const txt = { manual: t('howManual', { g: t('g') }), own: t('howOwn', { g: t('g') }), catalog: t('howCatalog', { d, g: t('g') }), ams: t('howAms', { d, g: t('g') }), depth: t('howDepth', { d, g: t('g') }) }[info.how];
+  const cls = info.how === 'own' || info.how === 'manual' ? 'mint' : 'warn';
+  return `<span class="chip ${cls}" data-out="how">${esc(txt)}</span>`;
+}
+
+/* ---------- render: spools ---------- */
+function spoolRow(s, i) {
+  const info = spoolInfo(s);
+  const netVal = s.src === 'manual' ? s.net : (info.valid ? f1(info.net) : '');
+  const inUnit = (f, v, u, extra = '') => `<span class="unit" data-u="${u}"><input class="in num" data-f="${f}" value="${esc(v)}" inputmode="decimal" ${extra}></span>`;
+  let panel = '';
+  if (s.open) {
+    const seg = ['manual', 'scale', 'ams', 'depth'].map(k => `<button type="button" data-act="src" data-src="${k}" aria-pressed="${s.src === k}">${esc(t('src' + k[0].toUpperCase() + k.slice(1)))}</button>`).join('');
+    let body = '';
+    if (s.src === 'scale') {
+      const opts = `<option value="own"${s.tare === 'own' ? ' selected' : ''}>${esc(t('tareOwn'))}</option>` + Object.entries(TARE).map(([k, [g]]) => `<option value="${k}"${s.tare === k ? ' selected' : ''}>${esc(t('tare_' + k))} — ${g} ${t('g')}</option>`).join('');
+      body = `<div class="tgrid"><label>${esc(t('gross'))}${inUnit('gross', s.gross, t('g'))}</label>
+        <label class="wide">${esc(t('tareSel'))}<select class="in" data-f="tare">${opts}</select></label>
+        ${s.tare === 'own' ? `<label>${esc(t('ownTare'))}${inUnit('own', s.own, t('g'))}</label>` : ''}</div>
+        <p class="hint">${esc(t('scaleHint', { d: (TARE[s.tare] || [])[1] === 'c' ? D_CAT_C : D_CAT_P, g: t('g') }))}</p>`;
+    } else if (s.src === 'ams') {
+      body = `<div class="tgrid"><label>${esc(t('amsPct'))}${inUnit('ams', s.ams, '%')}</label>
+        <label>${esc(t('nominal'))}<select class="in" data-f="nominal">${[1000, 750, 500, 250].map(v => `<option value="${v}"${+s.nominal === v ? ' selected' : ''}>${v} ${t('g')}</option>`).join('')}</select></label></div>
+        <p class="hint">${esc(t('amsHint'))}</p>`;
+    } else if (s.src === 'depth') {
+      body = `<div class="tgrid"><label>${esc(t('depth'))}${inUnit('depth', s.depth, 'mm')}</label><label>${esc(t('flange'))}${inUnit('flange', s.flange, 'mm')}</label>
+        <label>${esc(t('core'))}${inUnit('core', s.core, 'mm')}</label><label>${esc(t('width'))}${inUnit('width', s.width, 'mm')}</label></div>
+        <p class="hint">${esc(t('depthHint'))}</p>`;
+    }
+    panel = `<div class="tare"><div class="seg" role="group">${seg}</div>${body}</div>`;
+  }
+  return `<div class="row" data-id="${s.id}" data-kind="spool">
+    <div class="row-main">${swatch(s.group)}
+      <input class="in" data-f="name" value="${esc(s.name)}" placeholder="${esc(t('spoolN', { n: i + 1 }))}" aria-label="${esc(t('spoolN', { n: i + 1 }))}">
+      ${inUnit('net', netVal, t('g'), s.src === 'manual' ? '' : 'readonly tabindex="-1"')}
+      <button class="btn sm tare-btn" type="button" data-act="tare" aria-expanded="${s.open}">⚖ ${esc(t('tareBtn'))}</button>
+      <button class="btn icon ghost" type="button" data-act="delSpool" aria-label="${esc(t('delete'))}">×</button>
+    </div>
+    <div class="row-sub"><select class="in grp" data-f="group" aria-label="${esc(t('anyFil'))}">${groupOptions(s.group)}</select>${howChip(s, info)}</div>
+    ${panel}</div>`;
+}
+function renderSpools() {
+  $('#spools').innerHTML = state.spools.map(spoolRow).join('');
+  $('#addSpool').disabled = state.spools.length >= MAX_SPOOLS;
+}
+function refreshSpoolDerived(row, s) {
+  const info = spoolInfo(s);
+  if (s.src !== 'manual') { const inp = $('[data-f="net"]', row); if (inp) inp.value = info.valid ? f1(info.net) : ''; }
+  const chip = $('[data-out="how"]', row); if (chip) chip.outerHTML = howChip(s, info);
+}
+
+/* ---------- render: jobs ---------- */
+function jobRow(j) {
+  const g = jobGrams(j);
+  const amt = j.m != null && j.m !== '' ? `${j.m} ${t('m')}` : j.g;
+  const thumb = j.thumb ? `<img class="thumb" src="${esc(j.thumb)}" alt="">` : `<span class="thumb ph">${state.jobs.indexOf(j) + 1}</span>`;
+  const chips = [];
+  if (j.m != null && j.m !== '' && Number.isFinite(g)) chips.push(`<span class="chip gold">≈ ${esc(fg(g))}</span>`);
+  if (j.file) chips.push(`<span class="chip" title="${esc(j.file)}">${esc(t('fromFile'))}: ${esc(j.file.length > 28 ? j.file.slice(0, 26) + '…' : j.file)}</span>`);
+  return `<div class="row jrow${j.on ? '' : ' off'}${j.link ? ' linked' : ''}" data-id="${j.id}" data-kind="job">
+    <div class="row-main"><input type="checkbox" class="cb" data-f="on"${j.on ? ' checked' : ''} aria-label="✓">${thumb}
+      <input class="in" data-f="name" value="${esc(j.name)}" placeholder="${esc(jobName(j))}" aria-label="${esc(t('part'))}">
+      <span class="unit" data-u="${j.m != null && j.m !== '' ? '' : t('g')}"><input class="in num" data-f="amt" value="${esc(amt)}" inputmode="decimal" aria-label="${esc(t('g'))}"></span>
+      <button class="btn icon ghost" type="button" data-act="delJob" aria-label="${esc(t('delete'))}">×</button></div>
+    <div class="row-sub">${swatch(j.group)}<select class="in grp" data-f="group" aria-label="${esc(t('anyFil'))}">${groupOptions(j.group)}</select>${chips.join('')}</div></div>`;
+}
+function renderJobs() {
+  const seen = new Set(); let html = '';
+  for (const j of state.jobs) {
+    if (j.link) {
+      if (seen.has(j.link)) continue; seen.add(j.link);
+      const comps = state.jobs.filter(x => x.link === j.link);
+      html += `<div class="link-h">⛓ <b>${esc(j.linkName || j.name)}</b> · ${esc(t('multiColor', { n: comps.length, colors: pl(comps.length, 'colors') }))}</div>` + comps.map(jobRow).join('');
+    } else html += jobRow(j);
+  }
+  $('#jobs').innerHTML = html;
+  const on = state.jobs.filter(j => j.on), tot = on.reduce((a, j) => a + (jobGrams(j) || 0), 0);
+  $('#jobCount').textContent = t('jobCount', { n: on.length, jobs: pl(on.length, 'jobs'), g: f1(tot), u: t('g') });
+}
+
+/* ---------- render: settings ---------- */
+function renderSettings() {
+  const S = state.settings;
+  $('#sPath').value = S.path; $('#sPathLen').value = S.pathLen; $('#sPathLen').readOnly = S.path !== 'custom';
+  $('#sMat').innerHTML = Object.entries(MATS).map(([m, r]) => `<option value="${m}">${esc(t('matOpt', { m, r }))}</option>`).join('');
+  $('#sPathLen').parentElement.dataset.u = t('m'); $('#sMin').parentElement.dataset.u = t('g');
+  $('#sMat').value = S.mat; $('#sDia').value = String(S.dia); $('#sMin').value = S.min; $('#sGoal').value = S.goal; $('#sChain').checked = !!S.chain;
+}
+
+/* ---------- render: result ---------- */
+function spoolSVG(net, after, hex, scale) {
+  const R = 33, rc = 12, r = v => Math.sqrt(rc * rc + (R * R - rc * rc) * Math.min(1, Math.max(0, v) / scale));
+  const rb = r(net), ra = r(after), c = hex || '#f5c76b';
+  const ring = (rr, op) => rr - rc > 0.2 ? `<circle cx="36" cy="36" r="${((rr + rc) / 2).toFixed(2)}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="${(rr - rc).toFixed(2)}"/>` : '';
+  return `<svg viewBox="0 0 72 72" width="100%" aria-hidden="true"><circle cx="36" cy="36" r="35" fill="#0a1416" stroke="#33585f" stroke-width="1.5"/>
+    ${ring(rb, 0.22)}${ring(ra, 0.95)}<circle cx="36" cy="36" r="${rc}" fill="#172f34" stroke="#33585f"/><circle cx="36" cy="36" r="4.5" fill="#0f2023"/>
+    ${[0, 120, 240].map(a => `<line x1="36" y1="36" x2="${(36 + 11 * Math.cos(a * Math.PI / 180)).toFixed(1)}" y2="${(36 + 11 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#33585f" stroke-width="2"/>`).join('')}</svg>`;
+}
+function binName(b) { return b.members.map(m => spoolName(m.s)).join(' + '); }
+
+let lastPlan = null;
+function renderResult() {
+  const body = $('#resBody');
+  if (!state.spools.length && !state.jobs.length) {
+    lastPlan = null;
+    body.innerHTML = `<div class="empty"><svg viewBox="0 0 72 72" width="72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="none" stroke="#33585f" stroke-width="2" stroke-dasharray="5 5"/><circle cx="36" cy="36" r="12" fill="#172f34" stroke="#33585f"/><circle cx="36" cy="36" r="4.5" fill="#0f2023"/></svg>
+      <h3>${esc(t('emptyTitle'))}</h3><ol><li>${esc(t('emptyStep1'))}</li><li>${esc(t('emptyStep2'))}</li><li>${esc(t('emptyStep3'))}</li></ol>
+      <div class="actions" style="justify-content:center"><button class="btn primary" type="button" data-act="addSpool">${esc(t('addSpool'))}</button><button class="btn" type="button" data-act="preset" data-preset="a">${esc(t('presetA'))}</button><button class="btn" type="button" data-act="preset" data-preset="c">${esc(t('presetC'))}</button></div></div>`;
+    $('#pill').classList.add('hide');
+    return;
+  }
+  const P = buildPlan(); lastPlan = P;
+  let whatif = '';
+  if (P.bins.some(b => b.members.some(m => ['catalog', 'ams', 'depth'].includes(m.info.how)))) {
+    const Q = buildPlan(true), gain = Q.used - P.used;
+    if (gain >= 0.5) whatif = `<div class="whatif">⚖ <span>${esc(t('whatif', { g: f1(gain) }))}</span></div>`;
+  }
+  const maxNet = Math.max(150, ...P.bins.map(b => b.net * 1.25));
+  const kpi = (v, sub, l, cls = '') => `<div class="kpi ${cls}"><div class="v">${v} <small>${esc(sub)}</small></div><div class="l">${esc(l)}</div></div>`;
+  const need = P.bins.length ? '' : `<div class="whatif" style="background:rgba(245,199,107,.08);border-color:rgba(245,199,107,.4);color:var(--gold2)">＋ <span>${esc(t('needSpools'))}</span> <button class="btn sm primary" type="button" data-act="addSpool" style="margin-left:auto">${esc(t('addSpool'))}</button></div>`;
+  let html = `${need}<div class="sum">${kpi(f1(P.used), t('of', { x: fg(P.req) }), t('kpiUsed'), P.used > 0 ? 'good' : '')}${kpi(P.nPlaced, t('of', { x: P.nTotal }), t('kpiJobs'))}${kpi(f1(P.left), t('g'), t('kpiLeft'))}</div>${whatif}<div class="bins">`;
+  P.bins.forEach(b => {
+    const hex = gParse(b.group).hex;
+    const segs = b.items.map(x => `<span style="width:${(x.g / b.net * 100).toFixed(2)}%;background:${jobColor(x.j)}" title="${esc(jobName(x.j))} — ${esc(fg(x.g))}"></span>`).join('');
+    const rsvW = Math.min(100, b.reserve / b.net * 100), freeW = Math.max(0, 100 - rsvW - b.used / b.net * 100);
+    const list = b.items.length ? b.items.map(x => `<li class="jitem${x.j.done ? ' done' : ''}" data-act="toggleDone" data-jid="${x.j.id}" role="checkbox" aria-checked="${!!x.j.done}" tabindex="0"><span class="chkbox" aria-hidden="true">✓</span><span class="sw" style="background:${jobColor(x.j)}"></span><span class="jtxt">${esc(jobName(x.j))}</span><span class="g">${esc(fg(x.g))}</span></li>`).join('') : `<li class="empty">${esc(t('binEmpty'))}</li>`;
+    const doneN = b.items.filter(x => x.j.done).length;
+    const doneInfo = b.items.length ? (doneN > 0 ? `<div class="done-bar"><span>✓ ${esc(t('doneCount', { d: doneN, n: b.items.length }))}</span></div>` : `<p class="done-hint">${esc(t('doneHint'))}</p>`) : '';
+    let micro = '';
+    if (b.items.length && b.left >= 3 && b.left <= 15) {
+      const mk = b.left < 6 ? 'microClip' : b.left < 11 ? 'microPtfe' : 'microUsb';
+      micro = `<p class="micro-tip">✦ ${esc(t(mk, { g: fg(b.left) }))}</p>`;
+    }
+    html += `<article class="bin${b.chain ? ' chain' : ''}">${spoolSVG(b.net, b.net - b.used, hex, maxNet)}<div>
+      <h3>${esc(binName(b))} <span class="chip">${hex ? `<span class="dot" style="--c:${hex}"></span>` : ''}${esc(gLabel(b.group))}</span>${b.chain ? `<span class="chip gold">⛓ ${esc(t('chainChip', { n: b.members.length, spools: pl(b.members.length, 'spools') }))}</span>` : ''}</h3>
+      <p class="meta">${esc(t('binMeta', { net: fg(b.net), res: fg(b.reserve), path: f1(b.path), delta: f1(b.delta), min: f1(b.min), cap: fg(b.cap) }))}</p>
+      <div class="bar" role="img" aria-label="${esc(fg(b.used))} / ${esc(fg(b.net))}">${segs}<span class="free" style="width:${freeW.toFixed(2)}%"></span><span class="rsv" style="width:${rsvW.toFixed(2)}%"></span></div>
+      <div class="legend"><span><i style="background:var(--gold)"></i>${esc(t('legendJobs'))}</span><span><i class="free" style="background:#14292d;border:1px solid #33585f"></i>${esc(t('legendFree'))}</span><span><i style="background:rgba(252,165,165,.55)"></i>${esc(t('legendRsv'))}</span></div>
+      <ul class="jl">${list}</ul>${doneInfo}<p class="left">${t('leftAfter', { left: `<b>${esc(fg(b.left))}</b>`, res: esc(fg(b.reserve)) })}</p>${micro}</div></article>`;
+  });
+  html += '</div>';
+  if (P.unassigned.length) html += `<div class="unas"><h3>${esc(t('unasTitle'))}</h3><ul>${P.unassigned.map(u => `<li>${esc(jobName(u.x.j))} — ${esc(fg(u.x.g))} <small>· ${esc(u.why)}</small></li>`).join('')}</ul></div>`;
+  if (P.chain) html += `<div class="chk"><b>${esc(t('chkTitle'))}</b><ul><li>${esc(t('chk1'))}</li><li>${esc(t('chk2'))}</li><li>${esc(t('chk3'))}</li></ul></div>`;
+  html += `<div class="actions"><button class="btn primary" type="button" data-act="copyPlan">${esc(t('copyPlan'))}</button><button class="btn" type="button" data-act="share">${esc(t('shareLink'))}</button></div>`;
+  if (P.exactN) html += `<p class="engine">${esc(t('engine', { n: P.exactN, jobs: pl(P.exactN, 'jobs'), k: P.bins.length, spools: pl(P.bins.length, 'spools'), tr: NF.format(P.tr), ms: f1(P.ms) }))}${P.restN ? '<br>' + esc(t('engineHybrid', { n: P.exactN, r: P.restN })) : ''}</p>`;
+  body.innerHTML = html;
+  const pill = $('#pill'); pill.textContent = t('pill', { used: f1(P.used), req: fg(P.req) }); pill.classList.remove('hide');
+}
+function planText(P) {
+  const L = [t('planHead', { date: new Date().toLocaleDateString(lang) })];
+  P.bins.forEach(b => {
+    L.push(`\n${binName(b)} — ${gLabel(b.group)} · ${t('net')} ${fg(b.net)} · ${t('reserve')} ${fg(b.reserve)}`);
+    if (!b.items.length) L.push('  —');
+    b.items.forEach((x, k) => L.push(`  ${k + 1}. ${x.j.done ? '[✓] ' : ''}${jobName(x.j)} — ${fg(x.g)}`));
+    L.push(`  ${t('leftAfter', { left: fg(b.left), res: fg(b.reserve) })}`);
+  });
+  if (P.unassigned.length) L.push(`\n${t('unasTitle')}: ${P.unassigned.map(u => `${jobName(u.x.j)} (${fg(u.x.g)})`).join(', ')}`);
+  L.push('\n' + t('planTotal', { used: fg(P.used), req: fg(P.req), n: P.nPlaced, m: P.nTotal }));
+  return L.join('\n');
+}
+
+/* ---------- render: all ---------- */
+let raf = 0;
+const scheduleResult = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { renderResult(); renderJobsCount(); save(); }); };
+function renderJobsCount() { const on = state.jobs.filter(j => j.on), tot = on.reduce((a, j) => a + (jobGrams(j) || 0), 0); $('#jobCount').textContent = t('jobCount', { n: on.length, jobs: pl(on.length, 'jobs'), g: f1(tot), u: t('g') }); }
+function renderAll() { renderSpools(); renderJobs(); renderSettings(); renderResult(); $('#demoBanner').hidden = !state.demo; }
+function applyStatic() {
+  document.documentElement.lang = lang;
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  $$('[data-i18n-attr]').forEach(el => el.dataset.i18nAttr.split(';').forEach(p => { const [a, k] = p.split(':'); el.setAttribute(a, t(k)); }));
+  $$('.langs [data-lang]').forEach(a => a.setAttribute('aria-current', a.dataset.lang === lang ? 'true' : 'false'));
+  const ql = lang === 'ru' ? '?lang=ru' : '?lang=en';
+  const pp = lang === 'en' ? '' : lang + '/';
+  const s1 = $('[data-eco="stencil"]'), s2 = $('[data-eco="roster"]'), s3 = $('[data-eco="paper"]');
+  if (s1) s1.href = 'https://blackpirat888.github.io/StencilScale/' + ql;
+  if (s2) s2.href = 'https://blackpirat888.github.io/ProofRoster/' + ql;
+  if (s3) s3.href = 'https://blackpirat888.github.io/' + pp + 'paperscale/';
+}
+function setLang(l) {
+  lang = l; NF = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }); PR = new Intl.PluralRules(lang);
+  applyStatic(); renderAll();
+  try { const u = new URL(location.href); if (u.protocol.startsWith('http')) { u.searchParams.set('lang', l); history.replaceState(null, '', u); } } catch (_) {}
+}
+
+/* ---------- events ---------- */
+const findSpool = id => state.spools.find(s => s.id === id);
+const findJob = id => state.jobs.find(j => j.id === id);
+function touchDemo() { if (state.demo) { state.demo = false; $('#demoBanner').hidden = true; } }
+
+document.addEventListener('click', async e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const act = a.dataset.act, row = a.closest('.row'), id = row && row.dataset.id;
+  if (act === 'preset') loadPreset(a.dataset.preset);
+  else if (act === 'clear') {
+    if (!state.spools.length && !state.jobs.length) return;
+    snapshot(); state.spools = []; state.jobs = []; state.demo = false; renderAll(); save(); toast(t('toastCleared'), true);
+  } else if (act === 'addSpool') {
+    if (state.spools.length >= MAX_SPOOLS) return;
+    snapshot(); touchDemo(); state.spools.push(mkSpool()); renderAll(); save();
+    const inp = $$('#spools [data-f="net"]').pop(); if (inp) inp.focus();
+  } else if (act === 'delSpool') {
+    snapshot(); state.spools = state.spools.filter(s => s.id !== id); renderAll(); save(); toast(t('toastDeleted'), true);
+  } else if (act === 'delJob') {
+    snapshot(); const j = findJob(id);
+    state.jobs = state.jobs.filter(x => x.id !== id && !(j.link && x.link === j.link)); renderAll(); save(); toast(t('toastDeleted'), true);
+  } else if (act === 'tare') {
+    const s = findSpool(id); s.open = !s.open; if (s.open && s.src === 'manual') s.src = 'scale'; renderSpools(); scheduleResult();
+  } else if (act === 'src') {
+    const s = findSpool(id); touchDemo();
+    if (s.src === 'manual' && a.dataset.src !== 'manual') { /* keep typed net as-is */ }
+    if (a.dataset.src === 'manual') { const info = spoolInfo(s); if (info.valid) s.net = Math.round(info.net * 10) / 10; }
+    s.src = a.dataset.src; renderSpools(); scheduleResult();
+  } else if (act === 'toggleDone') {
+    const j = findJob(a.dataset.jid); if (j) { touchDemo(); j.done = !j.done; renderResult(); save(); }
+  } else if (act === 'copyPlan' && lastPlan) {
+    toast(await copy(planText(lastPlan)) ? t('copied') : '—', false);
+  } else if (act === 'share') {
+    const lean = o => Object.fromEntries(Object.entries(o).filter(([k, v]) => !['id', 'open', 'thumb'].includes(k) && v !== '' && v != null && v !== false));
+    const st = stripped(), u = new URL(location.href);
+    u.hash = 'p=' + b64e(JSON.stringify({ ...st, demo: false, spools: st.spools.map(lean), jobs: st.jobs.map(lean) }));
+    history.replaceState(null, '', u); toast(await copy(u.href) ? t('linkCopied') : u.href, false);
+  }
+});
+
+function onField(e) {
+  const el = e.target, f = el.dataset.f, row = el.closest('.row'); if (!f || !row) return;
+  touchDemo();
+  if (row.dataset.kind === 'spool') {
+    const s = findSpool(row.dataset.id); if (!s) return;
+    if (f === 'group') { s.group = el.value; renderSpools(); renderJobs(); scheduleResult(); return; }
+    if (f === 'tare' || f === 'nominal') { s[f] = el.value; renderSpools(); scheduleResult(); return; }
+    s[f] = el.value; refreshSpoolDerived(row, s); scheduleResult();
+  } else {
+    const j = findJob(row.dataset.id); if (!j) return;
+    if (f === 'on') { const v = el.checked; state.jobs.forEach(x => { if (x === j || (j.link && x.link === j.link)) x.on = v; }); renderJobs(); scheduleResult(); return; }
+    if (f === 'group') { j.group = el.value; renderJobs(); renderSpools(); scheduleResult(); return; }
+    if (f === 'amt') {
+      const v = el.value.trim(), m = v.match(/^(\d+(?:[.,]\d+)?)\s*(m|м)$/i);
+      if (m) { j.m = num(m[1]); j.g = ''; } else { j.m = null; j.g = v.replace(/\s*(g|г)$/i, ''); }
+      scheduleResult(); return;
+    }
+    j[f] = el.value; scheduleResult();
+  }
+}
+['#spools', '#jobs'].forEach(sel => { $(sel).addEventListener('input', e => { if (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') onField(e); }); $(sel).addEventListener('change', e => { if (e.target.tagName === 'SELECT' || e.target.type === 'checkbox') onField(e); else if (e.target.dataset.f === 'amt') renderJobs(); }); });
+
+$('#quick').addEventListener('submit', e => {
+  e.preventDefault();
+  const items = parseQuick($('#quickIn').value);
+  if (!items.length) { toast(t('quickNone'), false); return; }
+  snapshot(); dropDemo(); items.forEach(x => state.jobs.push(mkJob(x)));
+  $('#quickIn').value = ''; renderAll(); save(); toast(t('toastImported', { n: items.length }), true);
+});
+
+async function importFiles(files) {
+  files = [...files]; if (!files.length) return;
+  snapshot(); dropDemo();
+  const notes = []; let added = 0;
+  for (const f of files) {
+    try { const jobs = await parseFile(f); jobs.forEach(j => state.jobs.push(mkJob(j))); added += jobs.length; notes.push(`<div class="notice ok">✓ ${esc(t('impOk', { file: f.name, n: jobs.length, jobs: pl(jobs.length, 'jobs') }))}</div>`); }
+    catch (err) { notes.push(`<div class="notice err">✕ ${esc(f.name)}: ${esc(err.message)}</div>`); }
+  }
+  $('#importNotes').innerHTML = notes.join('');
+  renderAll(); save();
+  if (added) toast(t('toastImported', { n: added }), true);
+}
+$('#file').addEventListener('change', e => { importFiles(e.target.files); e.target.value = ''; });
+let dragDepth = 0;
+document.addEventListener('dragenter', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { dragDepth++; document.body.classList.add('dragging'); } });
+document.addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) document.body.classList.remove('dragging'); });
+document.addEventListener('dragover', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+document.addEventListener('drop', e => { if (!e.dataTransfer || !e.dataTransfer.files.length) return; e.preventDefault(); dragDepth = 0; document.body.classList.remove('dragging'); importFiles(e.dataTransfer.files); });
+
+const S = () => state.settings;
+$('#sPath').addEventListener('change', e => { S().path = e.target.value; if (PATHS[S().path] != null) S().pathLen = PATHS[S().path]; renderSettings(); scheduleResult(); });
+$('#sPathLen').addEventListener('input', e => { S().pathLen = num(e.target.value) || 0; scheduleResult(); });
+$('#sMat').addEventListener('change', e => { S().mat = e.target.value; renderJobs(); scheduleResult(); });
+$('#sDia').addEventListener('change', e => { S().dia = num(e.target.value); renderJobs(); scheduleResult(); });
+$('#sMin').addEventListener('input', e => { S().min = num(e.target.value) || 0; scheduleResult(); });
+$('#sGoal').addEventListener('change', e => { S().goal = e.target.value; scheduleResult(); });
+$('#sChain').addEventListener('change', e => { S().chain = e.target.checked; scheduleResult(); });
+$('#toastUndo').addEventListener('click', undo);
+$('#pill').addEventListener('click', () => $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    const inField = /INPUT|TEXTAREA|SELECT/.test(tag) && !$('#toast').classList.contains('show');
+    if (!inField && hist.length) { e.preventDefault(); undo(); }
+  }
+});
+$$('.langs [data-lang]').forEach(a => a.addEventListener('click', e => { if (BUILT) return; e.preventDefault(); setLang(a.dataset.lang); }));
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.dataset && e.target.dataset.act === 'toggleDone') {
+    e.preventDefault(); e.target.click();
+  }
+});
+if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(x => $('#pill').style.visibility = x.isIntersecting ? 'hidden' : 'visible')).observe($('#result'));
+
+/* ---------- boot ---------- */
+if (!BUILT) applyStatic(); load(); renderAll();
+window.__spoolfit = { dpSolve, buildPlan, parseQuick, fromGcodeText, parseFile, parseGcode, parseBgcode, parse3mf, crc32, TARE, MATS, get state() { return state; } }; // test hook
+})();
+</script>
+</body>
+</html>

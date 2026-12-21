@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZS7DgR0LH8c7pSEIwaToMQhfYAqj+1k3RyepiN5cGLc='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title data-i18n="meta_title">SpoolFit — 3D-Druckaufträge auf Filamentreste verteilen (offline, kostenlos)</title>
 <meta name="description" content="G-code oder .gcode.3mf ablegen, Spulen wiegen: SpoolFit verteilt ganze Aufträge auf Filamentreste und berücksichtigt Leergewicht, Zuführweg und Farbe. 100 % im Browser." data-i18n-attr="content:meta_desc">
@@ -13,6 +12,9 @@
 <link rel="alternate" hreflang="ru" href="https://blackpirat888.github.io/ru/spoolfit/">
 <link rel="alternate" hreflang="de" href="https://blackpirat888.github.io/de/spoolfit/">
 <link rel="alternate" hreflang="es" href="https://blackpirat888.github.io/es/spoolfit/">
+<link rel="alternate" hreflang="zh-Hans" href="https://blackpirat888.github.io/zh/spoolfit/">
+<link rel="alternate" hreflang="ja" href="https://blackpirat888.github.io/ja/spoolfit/">
+<link rel="alternate" hreflang="ko" href="https://blackpirat888.github.io/ko/spoolfit/">
 <link rel="alternate" hreflang="x-default" href="https://blackpirat888.github.io/spoolfit/">
 <meta property="og:url" content="https://blackpirat888.github.io/de/spoolfit/">
 <meta property="og:locale" content="de_DE">
@@ -263,13 +265,16 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
         <svg class="bird" width="28" height="26" viewBox="0 0 48 42" aria-hidden="true"><path fill="#f5c76b" d="M1 1l21 9 4 12-10-6zM5 12l16 9 4 6-8-4zM27 22l4-11 5-1 3 3 9 1-11 2-8 12-14 4z"/><path fill="#d99b42" d="M22 30L9 41l4-9zM2 20l14 4 4 4-10-1zM9 0l13 7-1 2z"/></svg>
         <span>COLIBRI <b>LABS</b></span>
       </a>
-      <a class="hub-pill" href="https://blackpirat888.github.io/" data-i18n="hubPill">Alle Tools · 8 ↗</a>
+      <a class="hub-pill" href="https://blackpirat888.github.io/" data-i18n="hubPill">Alle Apps ↗</a>
     </div>
     <nav class="langs" aria-label="Language">
-      <a href="/spoolfit/" data-lang="en" hreflang="en">EN</a>
-      <a href="/ru/spoolfit/" data-lang="ru" hreflang="ru">RU</a>
-      <a href="/de/spoolfit/" data-lang="de" hreflang="de" aria-current="true">DE</a>
-      <a href="/es/spoolfit/" data-lang="es" hreflang="es">ES</a>
+      <a href="https://blackpirat888.github.io/spoolfit/" data-lang="en" hreflang="en" lang="en">EN</a>
+      <a href="https://blackpirat888.github.io/ru/spoolfit/" data-lang="ru" hreflang="ru" lang="ru">RU</a>
+      <a href="https://blackpirat888.github.io/de/spoolfit/" data-lang="de" hreflang="de" lang="de" aria-current="true">DE</a>
+      <a href="https://blackpirat888.github.io/es/spoolfit/" data-lang="es" hreflang="es" lang="es">ES</a>
+      <a href="https://blackpirat888.github.io/zh/spoolfit/" data-lang="zh" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      <a href="https://blackpirat888.github.io/ja/spoolfit/" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+      <a href="https://blackpirat888.github.io/ko/spoolfit/" data-lang="ko" hreflang="ko" lang="ko">한국어</a>
     </nav>
   </header>
 
@@ -475,7 +480,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
         <p class="cl-eco-eye" data-i18n="ecoEyebrow">Colibri Labs Ökosystem · 100 % lokal auf Ihrem Gerät</p>
         <h2 id="ecoH" data-i18n="ecoTitle">Weitere Offline-Werkzeuge von Colibri Labs</h2>
       </div>
-      <a class="btn primary" href="https://blackpirat888.github.io/" data-i18n="ecoAllBtn">Alle 8 Projekte von Colibri Labs →</a>
+      <a class="btn primary" href="https://blackpirat888.github.io/" data-i18n="ecoAllBtn">Alle Apps von Colibri Labs →</a>
     </div>
     <div class="cl-eco-grid">
       <a class="cl-eco-card" data-eco="stencil" href="https://blackpirat888.github.io/StencilScale/?lang=en">
@@ -507,9 +512,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 /* SpoolFit v2.0 — Colibri Labs. 100% client-side: no fetch, no XHR, no WebSocket (CSP connect-src 'none'). */
 
 const I18N = JSON.parse(document.getElementById('i18n').textContent);
-const LANGS = ['en', 'ru', 'de', 'es'];
+const LANGS = ['en', 'ru', 'de', 'es', 'zh', 'ja', 'ko'];
 const BUILT = document.documentElement.hasAttribute('data-built');
-let lang = (BUILT ? null : new URLSearchParams(location.search).get('lang')) || document.documentElement.getAttribute('lang') || 'ru';
+let lang = ((BUILT ? null : new URLSearchParams(location.search).get('lang')) || document.documentElement.getAttribute('lang') || 'ru').split('-')[0];
 if (!LANGS.includes(lang) || !I18N[lang]) lang = Object.keys(I18N)[0];
 
 const t = (k, p) => {
@@ -981,16 +986,16 @@ function preset(id) {
   if (id === 'a') return {
     settings: S,
     spools: [mkSpool({ src: 'scale', gross: 297, tare: 'bambu_core' }), mkSpool({ src: 'scale', gross: 244, tare: 'own', own: 212 }), mkSpool({ net: 23 })],
-    jobs: [['Gridfinity 2×3', 24], [lang === 'ru' ? 'Кронштейн полки' : lang === 'de' ? 'Regalhalter' : lang === 'es' ? 'Escuadra de estante' : 'Shelf bracket', 21], [lang === 'ru' ? 'Корпус датчика' : lang === 'de' ? 'Sensorgehäuse' : lang === 'es' ? 'Caja del sensor' : 'Sensor housing', 20], [lang === 'ru' ? 'Крышка датчика' : lang === 'de' ? 'Sensordeckel' : lang === 'es' ? 'Tapa del sensor' : 'Sensor lid', 18], [lang === 'ru' ? 'Держатель SD-карт' : lang === 'de' ? 'SD-Kartenhalter' : lang === 'es' ? 'Soporte de tarjetas SD' : 'SD card holder', 11], [lang === 'ru' ? 'Клипса кабеля' : lang === 'de' ? 'Kabelclip' : lang === 'es' ? 'Clip de cable' : 'Cable clip', 9]].map(([name, g]) => mkJob({ name, g }))
+    jobs: [['Gridfinity 2×3', 24], [({ ru: 'Кронштейн полки', de: 'Regalhalter', es: 'Escuadra de estante', zh: '搁板支架', ja: '棚ブラケット', ko: '선반 브래킷' }[lang] || 'Shelf bracket'), 21], [lang === 'ru' ? 'Корпус датчика' : lang === 'de' ? 'Sensorgehäuse' : lang === 'es' ? 'Caja del sensor' : 'Sensor housing', 20], [lang === 'ru' ? 'Крышка датчика' : lang === 'de' ? 'Sensordeckel' : lang === 'es' ? 'Tapa del sensor' : 'Sensor lid', 18], [lang === 'ru' ? 'Держатель SD-карт' : lang === 'de' ? 'SD-Kartenhalter' : lang === 'es' ? 'Soporte de tarjetas SD' : 'SD card holder', 11], [lang === 'ru' ? 'Клипса кабеля' : lang === 'de' ? 'Kabelclip' : lang === 'es' ? 'Clip de cable' : 'Cable clip', 9]].map(([name, g]) => mkJob({ name, g }))
   };
-  const L = (ru, en, de, es) => ({ ru, en, de, es }[lang] || en);
+  const L = (ru, en, de, es, zh, ja, ko) => ({ ru, en, de, es, zh, ja, ko }[lang] || en);
   if (id === 'b') return {
     settings: S,
     spools: [68, 51, 39, 28, 19].map(net => mkSpool({ net })),
     jobs: [['Gridfinity 2×3', 24], ['Gridfinity 1×2 (1/2)', 12], ['Gridfinity 1×2 (2/2)', 12], [L('Крючок для инструмента', 'Tool hook', 'Werkzeughaken', 'Gancho para herramientas'), 17], [L('Кабель-канал', 'Cable duct', 'Kabelkanal', 'Canaleta'), 31], [L('Подставка для телефона', 'Phone stand', 'Handyständer', 'Soporte de móvil'), 44], [L('Органайзер SD', 'SD organizer', 'SD-Organizer', 'Organizador SD'), 11], [L('Крышка корпуса', 'Case lid', 'Gehäusedeckel', 'Tapa de caja'), 18], [L('Ножка стола', 'Table foot', 'Tischfuß', 'Pata de mesa'), 26], [L('Шайба (1/3)', 'Spacer (1/3)', 'Distanzring (1/3)', 'Separador (1/3)'), 6], [L('Шайба (2/3)', 'Spacer (2/3)', 'Distanzring (2/3)', 'Separador (2/3)'), 6], [L('Шайба (3/3)', 'Spacer (3/3)', 'Distanzring (3/3)', 'Separador (3/3)'), 6]].map(([name, g]) => mkJob({ name, g }))
   };
   const W = gKey('PLA', '#F5F5F5'), B = gKey('PLA', '#161616'), G = gKey('PETG', '#8A8F94'), O = gKey('PLA', '#F57C00'), U = gKey('PLA', '#1E63C4');
-  const logo = nid(), logoName = L('Логотип, 2 цвета', 'Logo, 2 colors', 'Logo, 2 Farben', 'Logo, 2 colores');
+  const logo = nid(), logoName = L('Логотип, 2 цвета', 'Logo, 2 colors', 'Logo, 2 Farben', 'Logo, 2 colores', '双色徽标', '2色ロゴ', '2색 로고');
   return {
     settings: { ...S, path: 'ams', pathLen: 2.0, chain: true },
     spools: [
@@ -1003,16 +1008,16 @@ function preset(id) {
       mkSpool({ name: 'AMS B3', group: G, net: 35 })
     ],
     jobs: [
-      mkJob({ name: L('Корпус контроллера', 'Controller case', 'Controller-Gehäuse', 'Caja del controlador'), g: 139, group: W }),
-      mkJob({ name: L('Крышка контроллера', 'Controller lid', 'Controller-Deckel', 'Tapa del controlador'), g: 41, group: W }),
+      mkJob({ name: L('Корпус контроллера', 'Controller case', 'Controller-Gehäuse', 'Caja del controlador', '控制器外壳', 'コントローラー筐体', '컨트롤러 케이스'), g: 139, group: W }),
+      mkJob({ name: L('Крышка контроллера', 'Controller lid', 'Controller-Deckel', 'Tapa del controlador', '控制器上盖', 'コントローラー蓋', '컨트롤러 커버'), g: 41, group: W }),
       mkJob({ name: `${logoName} · PLA ${colorName('#F5F5F5')}`, g: 22, group: W, link: logo, linkName: logoName }),
       mkJob({ name: `${logoName} · PLA ${colorName('#161616')}`, g: 9, group: B, link: logo, linkName: logoName }),
       mkJob({ name: L('Ручка', 'Handle', 'Griff', 'Asa'), g: 38, group: B }),
       mkJob({ name: L('Кронштейн PETG', 'PETG bracket', 'PETG-Halter', 'Soporte PETG'), g: 96, group: G }),
-      mkJob({ name: L('Защитный кожух', 'Guard cover', 'Schutzabdeckung', 'Cubierta protectora'), g: 120, group: G }),
+      mkJob({ name: L('Защитный кожух', 'Guard cover', 'Schutzabdeckung', 'Cubierta protectora', '防护罩', '保護カバー', '보호 커버'), g: 120, group: G }),
       ...[1, 2, 3, 4].map(i => mkJob({ name: `${L('Клипса', 'Clip', 'Clip', 'Clip')} (${i}/4)`, g: 11, group: O })),
       mkJob({ name: L('Брелок', 'Keychain', 'Schlüsselanhänger', 'Llavero'), g: 14, group: U }),
-      mkJob({ name: L('Подставка', 'Stand', 'Ständer', 'Base'), g: 52, group: U })
+      mkJob({ name: L('Подставка', 'Stand', 'Ständer', 'Base', '底座支架', 'スタンド', '스탠드'), g: 52, group: U })
     ]
   };
 }
