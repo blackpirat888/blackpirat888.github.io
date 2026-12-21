@@ -69,12 +69,4 @@ User-agent: *
 Allow: /
 
 # --- Studio & Product Sitemaps ---
-Sitemap: https://blackpirat888.github.io/sitemap.xml
-Sitemap: https://blackpirat888.github.io/CakeStencil/sitemap.xml
-Sitemap: https://blackpirat888.github.io/StencilScale/sitemap.xml
-Sitemap: https://blackpirat888.github.io/OnSitePair/sitemap.xml
-Sitemap: https://blackpirat888.github.io/ProofRoster/sitemap.xml
-Sitemap: https://blackpirat888.github.io/LotKit/sitemap.xml
-Sitemap: https://blackpirat888.github.io/Lant/sitemap.xml
-Sitemap: https://blackpirat888.github.io/ReleaseVault/sitemap.xml
 Sitemap: https://blackpirat888.github.io/sitemap-index.xml
