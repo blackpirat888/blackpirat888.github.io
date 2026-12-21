@@ -77,3 +77,4 @@ Sitemap: https://blackpirat888.github.io/ProofRoster/sitemap.xml
 Sitemap: https://blackpirat888.github.io/LotKit/sitemap.xml
 Sitemap: https://blackpirat888.github.io/Lant/sitemap.xml
 Sitemap: https://blackpirat888.github.io/ReleaseVault/sitemap.xml
+Sitemap: https://blackpirat888.github.io/sitemap-index.xml
