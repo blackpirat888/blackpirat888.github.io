@@ -10,8 +10,17 @@
 - [Lant: Subscriptions & Dates](https://blackpirat888.github.io/Lant/) (`app.lant.finance`, LIVE on Google Play: https://play.google.com/store/apps/details?id=app.lant.finance · iOS in App Store Review): Private offline recurring bill, subscription, and important-date organizer with local receipt scanning and zero bank linking. One-time unlock `$4.44 USD` (Android) / `$4.99 USD` (iOS).
 - [Colibri](https://blackpirat888.github.io/Colibri/) (`com.colibrilabs.colibri`, LIVE on Google Play: https://play.google.com/store/apps/details?id=com.colibrilabs.colibri): Paid offline Android structural pattern evaluation engine (`$1.11 USD`).
 
+## Studio Global Language Portals (Static HTML SEO)
+- English: https://blackpirat888.github.io/
+- Russian: https://blackpirat888.github.io/ru/
+- German: https://blackpirat888.github.io/de/
+- Spanish: https://blackpirat888.github.io/es/
+- Simplified Chinese: https://blackpirat888.github.io/zh/
+- Japanese: https://blackpirat888.github.io/ja/
+- Korean: https://blackpirat888.github.io/ko/
+
 ## Free Zero-Upload Browser Web Apps & Micro-Tools ($0 · 100% Client-Side JS)
-- [ReleaseVault Web Studio & Client #prefill QR](https://blackpirat888.github.io/ReleaseVault/) (EN / RU UI + 9 bilingual contract languages; native encrypted SQLCipher iOS/Android app `app.colibrilabs.releasevault` in Wave-2 development for Jan 2027): Free 1:1 A4/US Letter vector PDF & 300 DPI single-sheet Stock JPEG model release and tattoo/PMU sterile-lot consent generator with Content Snapshot SHA-256 and air-gapped `RV1:` (`<= 350 B` RFC 1950 zlib) client prefill QR.
+- [ReleaseVault v1.2 Web Studio & Client #prefill QR](https://blackpirat888.github.io/ReleaseVault/) (Static EN / [RU](https://blackpirat888.github.io/ReleaseVault/ru/) / [DE](https://blackpirat888.github.io/ReleaseVault/de/) / [ES](https://blackpirat888.github.io/ReleaseVault/es/) UI + 9 bilingual contract languages; native encrypted SQLCipher iOS/Android app `app.colibrilabs.releasevault` in Wave-2 development for Jan 2027): Free 1:1 A4/US Letter vector PDF & 300 DPI single-sheet Stock JPEG model release and tattoo/PMU sterile-lot consent generator with Content Snapshot SHA-256 and air-gapped `RV1:` (`<= 350 B` RFC 1950 zlib) client prefill QR.
 - [SpoolFit 3D Leftover Filament Planner](https://blackpirat888.github.io/spoolfit/) (EN / RU / DE / ES): Exact subset-DP knapsack solver assigning 1–12 whole slicer print jobs across 1–5 compatible leftover filament spools with empty-spool tare helper and safety gram reserve.
 - [CakeStencil Web Studio](https://blackpirat888.github.io/CakeStencil/) (EN / RU): Named cookie batch layout with Widest Name Guard (4.5 mm piping limit), curved cake arcs, Lambeth π·D wrap strips, dual volume/surface pan scaler, 1:1 A4/Letter PDF export, and serverless `#proof` client spelling approval links.
 - [ProofRoster / Тираж](https://blackpirat888.github.io/ProofRoster/) (EN / RU): Jersey & laser-engraving CSV roster preflight checker catching stripped Excel leading zeros, duplicate numbers, and Cyrillic/Latin homoglyphs locally, with `#proof` SHA-256 client sign-off.

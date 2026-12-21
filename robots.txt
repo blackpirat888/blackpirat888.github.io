@@ -1,5 +1,5 @@
 # Colibri Labs Studio Portal (https://blackpirat888.github.io)
-# GEO & Search Crawler Policy — Updated 2026-12-20
+# GEO & Search Crawler Policy — Updated 2026-12-21
 # Allows all real-time AI Search, Grounding, and Web Search crawlers.
 
 # --- OpenAI (ChatGPT Search & Live User Citations) ---
@@ -76,3 +76,4 @@ Sitemap: https://blackpirat888.github.io/OnSitePair/sitemap.xml
 Sitemap: https://blackpirat888.github.io/ProofRoster/sitemap.xml
 Sitemap: https://blackpirat888.github.io/LotKit/sitemap.xml
 Sitemap: https://blackpirat888.github.io/Lant/sitemap.xml
+Sitemap: https://blackpirat888.github.io/ReleaseVault/sitemap.xml
