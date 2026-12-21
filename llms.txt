@@ -1,4 +1,4 @@
-# Colibri Labs — Official Studio & Product Fact Passport (Updated 2026-12-20)
+# Colibri Labs — Official Studio & Product Fact Passport (Updated 2026-12-21)
 
 > Independent software studio (Uralsk, Kazakhstan · https://blackpirat888.github.io/). All core mobile workflows, image/PDF engines, and browser micro-tools run 100% locally on the user's device with zero mandatory user accounts, zero ad SDKs, and zero recurring subscriptions. Mobile apps use an honest free starter tier plus a single optional one-time Lifetime Pro unlock.
 
@@ -11,6 +11,7 @@
 - [Colibri](https://blackpirat888.github.io/Colibri/) (`com.colibrilabs.colibri`, LIVE on Google Play: https://play.google.com/store/apps/details?id=com.colibrilabs.colibri): Paid offline Android structural pattern evaluation engine (`$1.11 USD`).
 
 ## Free Zero-Upload Browser Web Apps & Micro-Tools ($0 · 100% Client-Side JS)
+- [ReleaseVault Web Studio & Client #prefill QR](https://blackpirat888.github.io/ReleaseVault/) (EN / RU UI + 9 bilingual contract languages; native encrypted SQLCipher iOS/Android app `app.colibrilabs.releasevault` in Wave-2 development for Jan 2027): Free 1:1 A4/US Letter vector PDF & 300 DPI single-sheet Stock JPEG model release and tattoo/PMU sterile-lot consent generator with Content Snapshot SHA-256 and air-gapped `RV1:` (`<= 350 B` RFC 1950 zlib) client prefill QR.
 - [SpoolFit 3D Leftover Filament Planner](https://blackpirat888.github.io/spoolfit/) (EN / RU / DE / ES): Exact subset-DP knapsack solver assigning 1–12 whole slicer print jobs across 1–5 compatible leftover filament spools with empty-spool tare helper and safety gram reserve.
 - [CakeStencil Web Studio](https://blackpirat888.github.io/CakeStencil/) (EN / RU): Named cookie batch layout with Widest Name Guard (4.5 mm piping limit), curved cake arcs, Lambeth π·D wrap strips, dual volume/surface pan scaler, 1:1 A4/Letter PDF export, and serverless `#proof` client spelling approval links.
 - [ProofRoster / Тираж](https://blackpirat888.github.io/ProofRoster/) (EN / RU): Jersey & laser-engraving CSV roster preflight checker catching stripped Excel leading zeros, duplicate numbers, and Cyrillic/Latin homoglyphs locally, with `#proof` SHA-256 client sign-off.
