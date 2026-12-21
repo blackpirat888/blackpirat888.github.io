@@ -307,6 +307,21 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://blackpirat888.github.io/ReleaseVault/zh/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://blackpirat888.github.io/ReleaseVault/ja/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://blackpirat888.github.io/ReleaseVault/ko/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://blackpirat888.github.io/ReleaseVault/get/</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.7</priority>
